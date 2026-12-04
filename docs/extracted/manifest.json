@@ -1,0 +1,424 @@
+[
+  {
+    "filename": "ANN_Part1_Homework_6cb5d5b3328ff0d7b5778cbcdc8e688e.pdf",
+    "slug": "ann_part1_homework_6cb5d5b3328ff0d7b5778cbcdc8e688e",
+    "mdFile": "ann_part1_homework_6cb5d5b3328ff0d7b5778cbcdc8e688e.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "ANN_Part2_Homework_152085bc03d34a8451b229629365d6e9.pdf",
+    "slug": "ann_part2_homework_152085bc03d34a8451b229629365d6e9",
+    "mdFile": "ann_part2_homework_152085bc03d34a8451b229629365d6e9.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "BayesianLearning_HW_4fc87e4b7c045c945b8a0f2ad22012f4.pdf",
+    "slug": "bayesianlearning_hw_4fc87e4b7c045c945b8a0f2ad22012f4",
+    "mdFile": "bayesianlearning_hw_4fc87e4b7c045c945b8a0f2ad22012f4.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "Ch03-Deep Learning Network (1).pdf",
+    "slug": "ch03_deep_learning_network_1",
+    "mdFile": "ch03_deep_learning_network_1.md",
+    "pages": 36,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Deep Networks",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Gradient Based Learning",
+        "page": 7
+      },
+      {
+        "level": 1,
+        "title": "Hidden Units",
+        "page": 18
+      },
+      {
+        "level": 1,
+        "title": "Architecture Design",
+        "page": 24
+      },
+      {
+        "level": 1,
+        "title": "Back-Propagation",
+        "page": 31
+      }
+    ]
+  },
+  {
+    "filename": "Ch04-Regularization.pdf",
+    "slug": "ch04_regularization",
+    "mdFile": "ch04_regularization.md",
+    "pages": 37,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Parameter Norm Penalties",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Constrained optimization",
+        "page": 10
+      },
+      {
+        "level": 1,
+        "title": "Dataset Augmentation",
+        "page": 16
+      },
+      {
+        "level": 1,
+        "title": "Other Regularization Approaches",
+        "page": 21
+      },
+      {
+        "level": 1,
+        "title": "Dropout",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "filename": "Ch05-Optimization for Training Deep Models.pdf",
+    "slug": "ch05_optimization_for_training_deep_models",
+    "mdFile": "ch05_optimization_for_training_deep_models.md",
+    "pages": 52,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Learning vs. Pure Optimization",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Challenges in Neural Network Optimization",
+        "page": 11
+      },
+      {
+        "level": 1,
+        "title": "Basic Algorithms",
+        "page": 23
+      },
+      {
+        "level": 1,
+        "title": "Parameter Initialization Strategies",
+        "page": 31
+      },
+      {
+        "level": 1,
+        "title": "Algorithms with Adaptive Learning Rates",
+        "page": 36
+      },
+      {
+        "level": 1,
+        "title": "Approximate Second-Order Methods",
+        "page": 45
+      }
+    ]
+  },
+  {
+    "filename": "Ch06-Convolutional Networks (1).pdf",
+    "slug": "ch06_convolutional_networks_1",
+    "mdFile": "ch06_convolutional_networks_1.md",
+    "pages": 59,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Convolutional Networks",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Pooling",
+        "page": 29
+      },
+      {
+        "level": 1,
+        "title": "Variants of the Basic Convolution Function",
+        "page": 35
+      },
+      {
+        "level": 1,
+        "title": "Problems of Convolutional Networks",
+        "page": 43
+      },
+      {
+        "level": 1,
+        "title": "Random or Unsupervised Features",
+        "page": 46
+      },
+      {
+        "level": 1,
+        "title": "Case Study",
+        "page": 49
+      }
+    ]
+  },
+  {
+    "filename": "Ch07-Recursive Nets (1).pdf",
+    "slug": "ch07_recursive_nets_1",
+    "mdFile": "ch07_recursive_nets_1.md",
+    "pages": 54,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Unfolding Computational Graphs",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Recurrent Neural Networks",
+        "page": 8
+      },
+      {
+        "level": 1,
+        "title": "Bidirectional RNNs",
+        "page": 32
+      },
+      {
+        "level": 1,
+        "title": "Encoder-Decoder Architectures",
+        "page": 36
+      },
+      {
+        "level": 1,
+        "title": "Other RNNs",
+        "page": 42
+      },
+      {
+        "level": 1,
+        "title": "The Long Short-Term Memory",
+        "page": 48
+      }
+    ]
+  },
+  {
+    "filename": "Chapter 1 - Introduction.pdf",
+    "slug": "chapter_1_introduction",
+    "mdFile": "chapter_1_introduction.md",
+    "pages": 32,
+    "type": "slide",
+    "toc": []
+  },
+  {
+    "filename": "Chapter 2 - Decision Tree.pdf",
+    "slug": "chapter_2_decision_tree",
+    "mdFile": "chapter_2_decision_tree.md",
+    "pages": 41,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Decision-Tree Learning",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Decision-Trees",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "filename": "Chapter 3 - Bayesian Learning.pdf",
+    "slug": "chapter_3_bayesian_learning",
+    "mdFile": "chapter_3_bayesian_learning.md",
+    "pages": 40,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Linear Prediction",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Bayesian Learning",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "filename": "Chapter 4 - Genetic Algorithms.pdf",
+    "slug": "chapter_4_genetic_algorithms",
+    "mdFile": "chapter_4_genetic_algorithms.md",
+    "pages": 22,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Introduction",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Genetic Algorithm",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "filename": "Chapter 5 - Graphical Models.pdf",
+    "slug": "chapter_5_graphical_models",
+    "mdFile": "chapter_5_graphical_models.md",
+    "pages": 65,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Bayesian Networks (revisited)",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Naive Bayes Classifier (revisited)",
+        "page": 8
+      },
+      {
+        "level": 1,
+        "title": "Hidden Markov Models",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "filename": "Chapter 6 - SVM.pdf",
+    "slug": "chapter_6_svm",
+    "mdFile": "chapter_6_svm.md",
+    "pages": 44,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Analytical Geometry",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Maximum Margin Classifiers",
+        "page": 6
+      },
+      {
+        "level": 1,
+        "title": "Lagrange Multipliers",
+        "page": 16
+      },
+      {
+        "level": 1,
+        "title": "Non-linearly Separable Data",
+        "page": 31
+      },
+      {
+        "level": 1,
+        "title": "Soft-margin",
+        "page": 40
+      }
+    ]
+  },
+  {
+    "filename": "DecisionTree_HW_aac86366eaed8af62d48fc3e7fe9d26d.pdf",
+    "slug": "decisiontree_hw_aac86366eaed8af62d48fc3e7fe9d26d",
+    "mdFile": "decisiontree_hw_aac86366eaed8af62d48fc3e7fe9d26d.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "Dimensionality Reduction.pdf",
+    "slug": "dimensionality_reduction",
+    "mdFile": "dimensionality_reduction.md",
+    "pages": 74,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Matrix calculus",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "LDA",
+        "page": 22
+      },
+      {
+        "level": 1,
+        "title": "PCA",
+        "page": 39
+      },
+      {
+        "level": 1,
+        "title": "Feature selection & text classification",
+        "page": 49
+      },
+      {
+        "level": 1,
+        "title": "t-SNE",
+        "page": 67
+      }
+    ]
+  },
+  {
+    "filename": "Ensemble_HW.pdf",
+    "slug": "ensemble_hw",
+    "mdFile": "ensemble_hw.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "HW.pdf",
+    "slug": "hw",
+    "mdFile": "hw.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "HW_VN_4f6664ab9e769726973eca3314ccd286.pdf",
+    "slug": "hw_vn_4f6664ab9e769726973eca3314ccd286",
+    "mdFile": "hw_vn_4f6664ab9e769726973eca3314ccd286.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "Introduction_ML_HW_VN.pdf",
+    "slug": "introduction_ml_hw_vn",
+    "mdFile": "introduction_ml_hw_vn.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "PCA_LDA_HW.pdf",
+    "slug": "pca_lda_hw",
+    "mdFile": "pca_lda_hw.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  },
+  {
+    "filename": "SVM_HW.pdf",
+    "slug": "svm_hw",
+    "mdFile": "svm_hw.md",
+    "pages": 2,
+    "type": "homework",
+    "toc": []
+  }
+]

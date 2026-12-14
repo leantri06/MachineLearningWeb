@@ -30,7 +30,7 @@ n
 Ởvòng lặp đầu tiên (m = 1), mô hình phân lớp sai 2 mẫu: mẫu 1 và mẫu 3.
 a) Tính trọng sốsai số ϵ1 của mô hình ởvòng này.
 b) Tính α1 theo công thức:
-1 − ϵ1
+1 − ϵ1
 α1 = ln
 ϵ1
 c) Cập nhật trọng sốcho vòng tiếp theo w(2) với n = 1, 2, 3, 4 theo công thức:

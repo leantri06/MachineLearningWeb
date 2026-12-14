@@ -1,38 +1,40 @@
 # Điểm Mốc Dự Án (Checkpoint) — ML Zero-to-Hero Web (`ml-learning-web`)
 
-- **Thời điểm tạo mốc:** `2026-12-04 08:55 (+07:00)`
-- **Trạng thái tổng thể:** **Đã hoàn thành 100% toàn bộ 10 Prompt** trong `PROMPTS_WEB_HOC_ML.md` (từ trích xuất dữ liệu PDF, xây dựng 13 Module + 13 trình mô phỏng + Phòng Luyện Thi, kiểm định KaTeX và build production).
+- **Thời điểm tạo mốc:** `2026-12-05 08:25 (+07:00)`
+- **Trạng thái tổng thể:** **Đã cập nhật 100% với 10 bộ slide bài giảng mới (2026)**, nâng tổng cộng lên **32 file PDF gốc** (22 bộ slide + 10 đề bài tập), **14 Module**, **14 trình mô phỏng tương tác**, **74 mục bài giảng**, **82 bài tập (323 ý nhỏ)**, **90 câu trắc nghiệm**, **70 flashcards** và **10 dạng sinh bài tập tính tay**.
 
 ---
 
 ## 1. Những gì đã hoàn thành và kiểm chứng
 
 1. **Trích xuất dữ liệu & Đối chiếu toán học (`tools/` & `docs/extracted/`)**
-   - `tools/extract_pdfs.py`: Đã trích xuất toàn bộ **22 file PDF độc nhất** trong `public/pdfs/` (loại bỏ bản trùng `Introduction_ML_HW_VN_4bbc109342e5f0b820388b8312d22919.pdf`) ra `docs/extracted/*.md` và `docs/extracted/manifest.json`.
+   - `tools/extract_pdfs.py`: Đã làm sạch ký tự điều khiển và trích xuất toàn bộ **32 file PDF độc nhất** trong `public/pdfs/` (bao gồm 10 slide 2026 mới: `C3-LinearRegression`, `C3-LogisticRegression`, `C3-MLP`, `C3-TrainingANN`, `BayesianLearning`, `NaiveBayes`, `BayesNetIntroduction`, `GA`, `HMM`, `SVM`) ra `docs/extracted/*.md` và `docs/extracted/manifest.json`.
    - `tools/verify_hw_math.py`: Đã giải và lưu đáp án chuẩn cho cả **10 file Homework gốc** vào `docs/extracted/hw_ground_truth.json`.
 
 2. **Ứng dụng Web học tập (Repo Root)**
    - **Công nghệ:** React 18 + TypeScript + Vite 6 + Tailwind CSS v3 + KaTeX + Lucide Icons, lưu tiến độ/ghi chú/flashcards/điểm thi bằng `localStorage` (có Xuất/Nhập JSON).
-   - **Tài nguyên PDF tĩnh:** Lưu 1 bản duy nhất gồm đủ 22 file PDF gốc tại `public/pdfs/`.
-   - **Nội dung 13 Module (`src/data/modules/module00.ts` → `module12.ts`):**
-     - `m00`: Toán Nền Tảng ML (Đại số tuyến tính, Giải tích ma trận, Tối ưu hóa, Xác suất & Covariance) + 4 bài tập khởi động.
-     - `m01`–`m08` (Phần I: Học Máy Cổ Điển): Nhập môn & Độ đo, Decision Trees, Ensemble (Bagging & AdaBoost), Bayesian Learning, Genetic Algorithms, Giảm chiều dữ liệu (PCA/LDA/Feature Selection/t-SNE), SVM, Graphical Models (BN, HMM, MaxEnt, CRF).
-     - `m09`–`m12` (Phần II: Học Sâu): MLP & Backpropagation, Regularization & Dropout, Optimization (SGD/Momentum/Adam/Huber/Focal/Cosine Annealing), CNN & RNN/LSTM.
-     - Tổng cộng: **13 Module**, **65 mục bài giảng 4 tầng**, **73 bài tập (298 ý hỏi nhỏ)** (bao gồm 100% câu hỏi từ 10 file Homework gốc + bài tập bổ sung chuẩn Bách Khoa cho M0, HMM, Regularization, CNN, RNN/LSTM).
-   - **13 Trình Mô Phỏng Trực Quan (`src/components/visualizers/Module00Visualizer.tsx` → `Module12Visualizer.tsx`):** Mỗi module đều có trình mô phỏng SVG/tương tác riêng.
+   - **Tài nguyên PDF tĩnh:** Lưu 1 bản duy nhất gồm đủ 32 file PDF gốc tại `public/pdfs/`.
+   - **Nội dung 14 Module (`src/data/modules/module00.ts` → `module13.ts`):**
+     - `m00` (Module 0): Toán Nền Tảng ML + 4 bài tập khởi động.
+     - `m01`–`m03` (Module 1–3): Nhập môn & Độ đo, Decision Trees, Ensemble (Bagging & AdaBoost).
+     - `m13` (Module 4 — Mới): Hồi quy Tuyến tính & Hồi quy Logistic (`C3-LinearRegression`, `C3-LogisticRegression`) + 5 bài tập bổ sung (MLE $w_{\text{ML}}, \beta_{\text{ML}}$, Basis Functions, Multi-target $W$, Ridge vs GD, BCE & IRLS Hessian).
+     - `m04`–`m08` (Module 5–9): Học Bayes & Gaussian Naive Bayes (`BayesianLearning`, `NaiveBayes`), Giải thuật Di truyền (`GA`), Giảm chiều dữ liệu, SVM (`SVM`), Mô hình Đồ thị & Phân biệt (`BayesNetIntroduction` — Factors & Variable Elimination; `HMM` — Backward $\beta_t$ & Baum–Welch $\gamma_t, \xi_t$; MaxEnt & CRF).
+     - `m09`–`m12` (Module 10–13 — Phần II: Học Sâu): MLP (`C3-MLP` Feature Transformer + SiLU), Regularization (`BatchNorm/LayerNorm`, `Label Smoothing`), Optimization (`C3-TrainingANN` — `AdamW`, `Nadam`, `Adafactor`, `LAMB`, `SAM`, `Lion`, `BCE-with-Logits`), CNN & RNN/LSTM.
+     - Tổng cộng: **14 Module**, **74 mục bài giảng 4 tầng**, **82 bài tập (323 ý hỏi nhỏ)**.
+   - **14 Trình Mô Phỏng Trực Quan (`src/components/visualizers/Module00Visualizer.tsx` → `Module13Visualizer.tsx`):** Mỗi module đều có trình mô phỏng SVG/tương tác riêng (bao gồm `Module13Visualizer` mới cho Polynomial Ridge & Logistic 2D GD/IRLS).
    - **Phòng Luyện Thi (`src/pages/` & `src/data/` & `src/utils/`):**
-     - `problemGenerators.ts` + `PracticeGeneratorPage.tsx`: **8 dạng sinh bài tập tính tay vô hạn** có chấm điểm tự động và lời giải từng bước.
-     - `quizBank.ts` + `QuizExamPage.tsx`: **74 câu trắc nghiệm lý thuyết** (Luyện theo chương & Thi thử tính giờ 30 câu / 45 phút).
-     - `flashcards.ts` + `FlashcardsPage.tsx`: **57 Flashcards** có phím tắt lật thẻ & lọc thẻ chưa thuộc.
-     - `cheatSheet.ts` + `CheatSheetPage.tsx`: **13 nhóm công thức tổng hợp** tối ưu CSS `@media print` để in A4 / xuất PDF.
+     - `problemGenerators.ts` + `PracticeGeneratorPage.tsx`: **10 dạng sinh bài tập tính tay vô hạn** (bổ sung Ridge/Logistic IRLS và HMM Forward/Viterbi).
+     - `quizBank.ts` + `QuizExamPage.tsx`: **90 câu trắc nghiệm lý thuyết**.
+     - `flashcards.ts` + `FlashcardsPage.tsx`: **70 Flashcards**.
+     - `cheatSheet.ts` + `CheatSheetPage.tsx`: **14 nhóm công thức tổng hợp** tối ưu in A4 / xuất PDF.
 
 3. **Kết quả kiểm định gần nhất**
    - `npm run typecheck`: **0 lỗi TypeScript**.
    - `npm run validate` (`tools/validate_all.ts`):
-     - Modules: `13` | Theory Sections: `65` | Homework Problems: `73` (`298` sub-questions)
-     - Quiz Questions: `74` | Flashcards: `57` | CheatSheet Groups: `13` | Random Generators: `8` (tested x10 each)
-     - **Total Errors: `0`** (0 lỗi KaTeX, 0 lỗi ký tự điều khiển, 0 file PDF thiếu).
-   - `npm run build`: Thành công, kiểm thử `vite preview` trả về `HTTP 200`.
+     - Modules: `14` | Referenced PDFs: `32` | Theory Sections: `74` | Homework Problems: `82` (`323` sub-questions)
+     - Quiz Questions: `90` | Flashcards: `70` | CheatSheet Groups: `14` | Random Generators: `10` (tested x20 each)
+     - **Total Errors: `0`** (0 lỗi KaTeX, 0 lỗi ký tự điều khiển, 0 file PDF thiếu hoặc mồ côi).
+   - `npm run build`: Thành công (`dist/`).
 
 4. **File khởi chạy nhanh (Repo Root)**
    - `start.bat` (Windows), `start.ps1` (PowerShell), `start.sh` (macOS / Linux)

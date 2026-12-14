@@ -47,13 +47,13 @@ export const ModulePage: React.FC = () => {
   const [splitPdfOpen, setSplitPdfOpen] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
 
-  // Selected PDF state
   const [selectedPdfIdx, setSelectedPdfIdx] = useState(0);
   const [pdfPage, setPdfPage] = useState(1);
 
-  // Homework interactive states
   const [inputs, setInputs] = useState<Record<string, string>>({});
-  const [feedback, setFeedback] = useState<Record<string, { checked: boolean; correct: boolean }>>({});
+  const [feedback, setFeedback] = useState<Record<string, { checked: boolean; correct: boolean }>>(
+    {}
+  );
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openSolutions, setOpenSolutions] = useState<Record<string, boolean>>({});
 
@@ -69,7 +69,6 @@ export const ModulePage: React.FC = () => {
     }
   }, [mod.id, searchParams, setLastVisitedModule]);
 
-  // Scroll to section if ?sec=...
   useEffect(() => {
     const secId = searchParams.get('sec');
     if (secId && activeTab === 'lecture') {
@@ -92,7 +91,6 @@ export const ModulePage: React.FC = () => {
     }
 
     if (sub.checkType === 'number') {
-      // Allow fractions like "3/4" or comma decimals "0,75"
       const normalized = raw.replace(',', '.');
       let numVal = Number(normalized);
       if (Number.isNaN(numVal) && normalized.includes('/')) {
@@ -108,7 +106,9 @@ export const ModulePage: React.FC = () => {
         ...(sub.expectedValue !== undefined ? [sub.expectedValue] : []),
         ...(sub.alternateValues ?? []),
       ];
-      const ok = targets.some((t) => Math.abs(numVal - t) <= Math.max(tol, Math.abs(t) * 0.015));
+      const ok = targets.some(
+        (t) => Math.abs(numVal - t) <= Math.max(tol, Math.abs(t) * 0.015)
+      );
       setFeedback((p) => ({ ...p, [sub.id]: { checked: true, correct: ok } }));
       recordSubQuestionResult(sub.id, raw, ok);
       return;
@@ -135,18 +135,20 @@ export const ModulePage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Module Header */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <div className="surface-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-accent-soft text-accent-text border border-accent-border/70">
                 Module {mod.number}
               </span>
-              <span className="text-xs text-slate-400 font-medium">{mod.englishTitle}</span>
-              <span className="text-xs text-slate-400">• ~{mod.estimatedMinutes} phút</span>
+              <span className="text-xs text-ink-muted font-medium">{mod.englishTitle}</span>
+              <span className="text-xs text-ink-muted">· ~{mod.estimatedMinutes} phút</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{mod.title}</h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">{mod.subtitle}</p>
+            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-ink">
+              {mod.title}
+            </h1>
+            <p className="text-sm text-ink-secondary max-w-3xl leading-relaxed">{mod.subtitle}</p>
           </div>
 
           <div className="flex items-center gap-2">
@@ -154,8 +156,8 @@ export const ModulePage: React.FC = () => {
               onClick={() => setNotesOpen((v) => !v)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                 notesOpen
-                  ? 'bg-amber-500 text-white border-amber-500'
-                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+                  ? 'bg-sand-soft text-sand border-sand-border'
+                  : 'bg-subtle text-ink-secondary border-line hover:text-ink'
               }`}
             >
               <NotebookPen className="w-4 h-4" />
@@ -166,8 +168,8 @@ export const ModulePage: React.FC = () => {
                 onClick={() => setSplitPdfOpen((v) => !v)}
                 className={`hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
                   splitPdfOpen
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+                    ? 'bg-accent text-white border-accent'
+                    : 'bg-subtle text-ink-secondary border-line hover:text-ink'
                 }`}
               >
                 <Columns className="w-4 h-4" />
@@ -179,8 +181,8 @@ export const ModulePage: React.FC = () => {
 
         {/* Personal Notes Drawer */}
         {notesOpen && (
-          <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-            <label className="block text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">
+          <div className="mt-4 pt-4 border-t border-line">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-sand mb-1.5">
               Ghi chú cá nhân cho Module {mod.number} (Tự động lưu trên trình duyệt)
             </label>
             <textarea
@@ -188,48 +190,50 @@ export const ModulePage: React.FC = () => {
               value={state.moduleNotes[mod.id] ?? ''}
               onChange={(e) => setModuleNote(mod.id, e.target.value)}
               placeholder="Ghi lại mẹo nhớ công thức, câu hỏi thắc mắc hoặc điểm hay bị nhầm ở chương này..."
-              className="w-full rounded-xl bg-amber-50/50 dark:bg-slate-950 border border-amber-200 dark:border-slate-700 p-3 text-sm outline-none focus:ring-2 focus:ring-amber-500"
+              className="input-calm w-full p-3 text-sm"
             />
           </div>
         )}
 
-        {/* 4 Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 dark:border-slate-800 pt-4">
-          {[
-            {
-              key: 'lecture' as TabKey,
-              icon: BookOpen,
-              label: `Bài Giảng Từ Đầu (${secDoneCount}/${mod.sections.length})`,
-            },
-            { key: 'visualizer' as TabKey, icon: Play, label: 'Mô Phỏng Trực Quan' },
-            {
-              key: 'homework' as TabKey,
-              icon: FileText,
-              label: `Bài Tập & Lời Giải (${mod.homework.length} bài)`,
-            },
-            {
-              key: 'pdf' as TabKey,
-              icon: Sparkles,
-              label: `Slide & Đề PDF Gốc (${mod.pdfResources.length})`,
-            },
-          ].map((t) => {
-            const Icon = t.icon;
-            const active = activeTab === t.key;
-            return (
-              <button
-                key={t.key}
-                onClick={() => handleTabChange(t.key)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
-                  active
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {t.label}
-              </button>
-            );
-          })}
+        {/* 4 Clean Segmented Tabs */}
+        <div className="mt-5 pt-4 border-t border-line">
+          <div className="inline-flex flex-wrap gap-1.5 rounded-xl bg-subtle p-1 border border-line">
+            {[
+              {
+                key: 'lecture' as TabKey,
+                icon: BookOpen,
+                label: `Bài Giảng (${secDoneCount}/${mod.sections.length})`,
+              },
+              { key: 'visualizer' as TabKey, icon: Play, label: 'Mô Phỏng Trực Quan' },
+              {
+                key: 'homework' as TabKey,
+                icon: FileText,
+                label: `Bài Tập & Lời Giải (${mod.homework.length})`,
+              },
+              {
+                key: 'pdf' as TabKey,
+                icon: Sparkles,
+                label: `Slide & Đề PDF (${mod.pdfResources.length})`,
+              },
+            ].map((t) => {
+              const Icon = t.icon;
+              const active = activeTab === t.key;
+              return (
+                <button
+                  key={t.key}
+                  onClick={() => handleTabChange(t.key)}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                    active
+                      ? 'bg-surface text-ink shadow-card border border-line'
+                      : 'text-ink-secondary hover:text-ink border border-transparent'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${active ? 'text-accent-text' : ''}`} />
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -244,27 +248,27 @@ export const ModulePage: React.FC = () => {
                 <article
                   key={sec.id}
                   id={`sec-${sec.id}`}
-                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm"
+                  className="surface-card overflow-hidden"
                 >
                   {/* Section header */}
-                  <div className="px-5 py-4 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                  <div className="px-5 py-4 bg-subtle/50 border-b border-line flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                        <span className="text-xs font-mono font-semibold text-accent-text">
                           Phần {sIdx + 1}
                         </span>
                         {sec.slidePages && (
-                          <span className="text-[11px] px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                          <span className="text-[11px] px-2 py-0.5 rounded-md bg-surface border border-line text-ink-muted">
                             Slide: {sec.slidePages}
                           </span>
                         )}
                       </div>
-                      <h2 className="text-lg sm:text-xl font-bold">{sec.title}</h2>
-                      <div className="flex flex-wrap gap-1.5 mt-1.5">
+                      <h2 className="text-lg sm:text-xl font-bold text-ink">{sec.title}</h2>
+                      <div className="flex flex-wrap gap-1.5 mt-2">
                         {sec.englishTerms.map((term) => (
                           <span
                             key={term}
-                            className="text-[11px] px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60"
+                            className="text-[11px] px-2 py-0.5 rounded-md bg-accent-soft/80 text-accent-text border border-accent-border/60"
                           >
                             {term}
                           </span>
@@ -274,10 +278,10 @@ export const ModulePage: React.FC = () => {
 
                     <button
                       onClick={() => toggleSectionComplete(secKey)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                         isDone
-                          ? 'bg-emerald-500 text-white'
-                          : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500'
+                          ? 'bg-sage-solid text-white'
+                          : 'bg-surface border border-line-strong text-ink-secondary hover:border-sage hover:text-sage'
                       }`}
                     >
                       <CheckCircle2 className="w-4 h-4" />
@@ -286,29 +290,26 @@ export const ModulePage: React.FC = () => {
                   </div>
 
                   {/* 4-layer pedagogical body */}
-                  <div className="p-5 sm:p-6 space-y-5">
-                    {/* Layer 1: Why it matters */}
-                    <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 p-4">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1.5">
+                  <div className="p-5 sm:p-7 space-y-5">
+                    <div className="callout-sand">
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sand mb-1.5">
                         <HelpCircle className="w-4 h-4" />
                         1. Tại sao cần học phần này?
                       </div>
                       <MathText text={sec.whyItMatters} />
                     </div>
 
-                    {/* Layer 2: Intuition */}
-                    <div className="rounded-xl bg-sky-50/70 dark:bg-sky-950/20 border border-sky-200/80 dark:border-sky-900/50 p-4">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-1.5">
+                    <div className="callout-mist">
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-mist mb-1.5">
                         <Lightbulb className="w-4 h-4" />
                         2. Trực giác đời thường
                       </div>
                       <MathText text={sec.intuition} />
                     </div>
 
-                    {/* Layer 3: Math & Mechanics */}
                     <div className="space-y-3">
-                      <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                        3. Cơ chế & Công thức toán học chi tiết
+                      <div className="text-xs font-semibold uppercase tracking-wider text-accent-text">
+                        3. Cơ chế &amp; Công thức toán học chi tiết
                       </div>
                       <MathText text={sec.mathContent} />
 
@@ -317,15 +318,13 @@ export const ModulePage: React.FC = () => {
                           {sec.formulas.map((f, fIdx) => (
                             <div
                               key={fIdx}
-                              className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5"
+                              className="rounded-xl bg-subtle/70 border border-line p-4 space-y-1.5"
                             >
-                              <div className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                                {f.label}
-                              </div>
-                              <div className="overflow-x-auto py-1 text-center">
+                              <div className="text-xs font-semibold text-ink">{f.label}</div>
+                              <div className="overflow-x-auto py-1 text-center text-ink">
                                 <InlineFormula latex={f.latex} display />
                               </div>
-                              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                              <div className="text-xs text-ink-secondary">
                                 <MathText text={f.meaning} className="text-xs" />
                               </div>
                             </div>
@@ -334,16 +333,15 @@ export const ModulePage: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Layer 4: Takeaways & Pitfalls */}
-                    <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-                      <div className="rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50 p-4">
-                        <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">
+                    <div className="grid sm:grid-cols-2 gap-4 pt-3 border-t border-line">
+                      <div className="callout-sage">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-sage mb-2">
                           Chốt lại cốt lõi
                         </div>
                         <ul className="space-y-1.5 text-sm">
                           {sec.keyTakeaways.map((kt, kIdx) => (
                             <li key={kIdx} className="flex items-start gap-2">
-                              <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                              <Check className="w-4 h-4 text-sage flex-shrink-0 mt-0.5" />
                               <MathText text={kt} className="text-sm" />
                             </li>
                           ))}
@@ -351,15 +349,15 @@ export const ModulePage: React.FC = () => {
                       </div>
 
                       {sec.commonPitfalls && sec.commonPitfalls.length > 0 && (
-                        <div className="rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50 p-4">
-                          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-2">
+                        <div className="callout-clay">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-clay mb-2">
                             <AlertTriangle className="w-3.5 h-3.5" />
                             Bẫy hay sai khi làm bài
                           </div>
                           <ul className="space-y-1.5 text-sm">
                             {sec.commonPitfalls.map((pf, pIdx) => (
                               <li key={pIdx} className="flex items-start gap-2">
-                                <span className="text-rose-500 font-bold">•</span>
+                                <span className="text-clay font-bold">•</span>
                                 <MathText text={pf} className="text-sm" />
                               </li>
                             ))}
@@ -374,15 +372,15 @@ export const ModulePage: React.FC = () => {
           </div>
 
           {splitPdfOpen && selectedPdf && (
-            <div className="hidden xl:block xl:col-span-5 sticky top-20 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div className="hidden xl:block xl:col-span-5 sticky top-20 surface-card overflow-hidden">
+              <div className="p-3 bg-subtle/60 border-b border-line flex items-center justify-between gap-2">
                 <select
                   value={selectedPdfIdx}
                   onChange={(e) => {
                     setSelectedPdfIdx(Number(e.target.value));
                     setPdfPage(1);
                   }}
-                  className="text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1.5 flex-1 min-w-0"
+                  className="input-calm text-xs font-medium px-2.5 py-1.5 flex-1 min-w-0"
                 >
                   {mod.pdfResources.map((p, idx) => (
                     <option key={p.filename} value={idx}>
@@ -396,11 +394,15 @@ export const ModulePage: React.FC = () => {
                   max={selectedPdf.pageCount}
                   value={pdfPage}
                   onChange={(e) => setPdfPage(Math.max(1, Number(e.target.value)))}
-                  className="w-16 text-xs text-center bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg py-1.5"
+                  className="input-calm w-16 text-xs text-center py-1.5"
                   title="Tới trang"
                 />
               </div>
-              <iframe title={selectedPdf.title} src={pdfUrl} className="w-full h-[78vh] bg-slate-100" />
+              <iframe
+                title={selectedPdf.title}
+                src={pdfUrl}
+                className="w-full h-[78vh] bg-subtle"
+              />
             </div>
           )}
         </div>
@@ -408,7 +410,7 @@ export const ModulePage: React.FC = () => {
 
       {/* TAB 2: VISUALIZER */}
       {activeTab === 'visualizer' && (
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div className="surface-card p-5 sm:p-6">
           <VisualizerRegistry moduleId={mod.id as ModuleId} />
         </div>
       )}
@@ -417,38 +419,35 @@ export const ModulePage: React.FC = () => {
       {activeTab === 'homework' && (
         <div className="space-y-6">
           {mod.homework.map((hw, hIdx) => (
-            <section
-              key={hw.id}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm"
-            >
-              <div className="px-5 py-4 bg-slate-50/90 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <section key={hw.id} className="surface-card overflow-hidden">
+              <div className="px-5 py-4 bg-subtle/50 border-b border-line flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-600 text-white">
+                    <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-accent text-white">
                       Bài {hIdx + 1}
                     </span>
                     {hw.isSupplemental ? (
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-accent-soft text-accent-text border border-accent-border/60">
                         Bài tập bổ sung chuẩn Bách Khoa
                       </span>
                     ) : (
                       hw.sourcePdf && (
-                        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        <span className="text-[11px] font-medium text-ink-muted">
                           Nguồn: {hw.sourcePdf}
                         </span>
                       )
                     )}
                   </div>
-                  <h3 className="text-lg font-bold mt-1">{hw.title}</h3>
+                  <h3 className="text-lg font-bold text-ink mt-1">{hw.title}</h3>
                 </div>
               </div>
 
               <div className="p-5 sm:p-6 space-y-5">
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+                <div className="rounded-xl bg-subtle/60 border border-line p-4">
                   <MathText text={hw.statement} />
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3.5">
                   {hw.subQuestions.map((sub) => {
                     const saved = state.solvedSubQuestions[sub.id];
                     const fb = feedback[sub.id];
@@ -460,10 +459,12 @@ export const ModulePage: React.FC = () => {
                     return (
                       <div
                         key={sub.id}
-                        className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3"
+                        className={`rounded-xl border p-4 space-y-3 transition-colors ${
+                          isCorrect ? 'border-sage-border bg-sage-soft/35' : 'border-line bg-surface'
+                        }`}
                       >
                         <div className="flex items-start gap-2.5">
-                          <span className="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-xs font-bold flex-shrink-0 mt-0.5">
+                          <span className="px-2 py-0.5 rounded-md bg-subtle border border-line text-xs font-mono font-semibold text-ink flex-shrink-0 mt-0.5">
                             {sub.label}
                           </span>
                           <div className="flex-1 min-w-0">
@@ -471,7 +472,6 @@ export const ModulePage: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Interactive Answer Input / Check */}
                         <div className="flex flex-wrap items-center gap-2 pt-1">
                           {sub.checkType !== 'self_check' ? (
                             <>
@@ -490,11 +490,11 @@ export const ModulePage: React.FC = () => {
                                     ? 'Nhập đáp số (vd: 0.75 hoặc 3/4)'
                                     : 'Nhập câu trả lời...')
                                 }
-                                className="flex-1 min-w-[210px] max-w-sm rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+                                className="input-calm flex-1 min-w-[210px] max-w-sm px-3 py-1.5 text-sm font-mono"
                               />
                               <button
                                 onClick={() => checkSubQuestion(sub)}
-                                className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors"
+                                className="btn-primary px-3.5 py-1.5 text-xs"
                               >
                                 Kiểm tra
                               </button>
@@ -502,7 +502,7 @@ export const ModulePage: React.FC = () => {
                           ) : (
                             <button
                               onClick={() => checkSubQuestion(sub)}
-                              className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sage-solid hover:opacity-90 text-white text-xs font-semibold transition-opacity"
                             >
                               Đánh dấu đã tự giải xong
                             </button>
@@ -512,7 +512,7 @@ export const ModulePage: React.FC = () => {
                             onClick={() =>
                               setOpenHints((p) => ({ ...p, [sub.id]: !p[sub.id] }))
                             }
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 text-xs font-semibold"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sand-soft/80 text-sand border border-sand-border/80 text-xs font-medium hover:bg-sand-soft transition-colors"
                           >
                             <Lightbulb className="w-3.5 h-3.5" />
                             {hintOpen ? 'Ẩn gợi ý' : 'Gợi ý công thức'}
@@ -522,7 +522,7 @@ export const ModulePage: React.FC = () => {
                             onClick={() =>
                               setOpenSolutions((p) => ({ ...p, [sub.id]: !p[sub.id] }))
                             }
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold"
+                            className="btn-soft px-3 py-1.5 text-xs"
                           >
                             <ChevronDown
                               className={`w-3.5 h-3.5 transition-transform ${
@@ -535,10 +535,8 @@ export const ModulePage: React.FC = () => {
 
                         {showChecked && (
                           <div
-                            className={`flex items-center gap-2 text-xs font-semibold ${
-                              isCorrect
-                                ? 'text-emerald-600 dark:text-emerald-400'
-                                : 'text-rose-600 dark:text-rose-400'
+                            className={`flex items-center gap-2 text-xs font-medium ${
+                              isCorrect ? 'text-sage' : 'text-clay'
                             }`}
                           >
                             {isCorrect ? (
@@ -549,15 +547,15 @@ export const ModulePage: React.FC = () => {
                             ) : (
                               <>
                                 <XCircle className="w-4 h-4" />
-                                Chưa khớp đáp số chuẩn. Hãy xem gợi ý công thức hoặc đối chiếu lời giải từng bước nhé!
+                                Chưa khớp đáp số chuẩn. Hãy xem gợi ý công thức hoặc đối chiếu lời giải từng bước nhé.
                               </>
                             )}
                           </div>
                         )}
 
                         {hintOpen && (
-                          <div className="rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 p-3 text-sm">
-                            <div className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 mb-1">
+                          <div className="callout-sand text-sm">
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-sand mb-1">
                               Gợi ý công thức
                             </div>
                             <MathText text={sub.formulaHint} />
@@ -565,8 +563,8 @@ export const ModulePage: React.FC = () => {
                         )}
 
                         {solOpen && (
-                          <div className="rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 p-4 text-sm">
-                            <div className="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400 mb-1.5">
+                          <div className="callout-sage text-sm">
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-sage mb-1.5">
                               Lời giải chi tiết từng bước tính tay
                             </div>
                             <MathText text={sub.stepByStepSolution} />
@@ -584,14 +582,14 @@ export const ModulePage: React.FC = () => {
 
       {/* TAB 4: ORIGINAL PDF VIEWER */}
       {activeTab === 'pdf' && (
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div className="surface-card overflow-hidden">
           {mod.pdfResources.length === 0 ? (
-            <div className="p-8 text-center text-slate-500">
+            <div className="p-8 text-center text-ink-muted">
               Module này là phần kiến thức nền tảng tổng hợp, không có file PDF riêng.
             </div>
           ) : (
             <>
-              <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 bg-subtle/60 border-b border-line flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-2">
                   {mod.pdfResources.map((res, idx) => (
                     <button
@@ -600,10 +598,10 @@ export const ModulePage: React.FC = () => {
                         setSelectedPdfIdx(idx);
                         setPdfPage(1);
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                         selectedPdfIdx === idx
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                          ? 'bg-accent text-white'
+                          : 'bg-surface border border-line text-ink-secondary hover:text-ink'
                       }`}
                     >
                       {res.type === 'slide' ? 'Slide: ' : 'Đề HW: '}
@@ -614,20 +612,20 @@ export const ModulePage: React.FC = () => {
 
                 {selectedPdf && (
                   <div className="flex items-center gap-2">
-                    <label className="text-xs text-slate-500">Trang:</label>
+                    <label className="text-xs text-ink-muted">Trang:</label>
                     <input
                       type="number"
                       min={1}
                       max={selectedPdf.pageCount}
                       value={pdfPage}
                       onChange={(e) => setPdfPage(Math.max(1, Number(e.target.value)))}
-                      className="w-16 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs text-center"
+                      className="input-calm w-16 px-2 py-1 text-xs text-center font-mono"
                     />
                     <a
                       href={pdfUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-semibold hover:opacity-90"
+                      className="btn-secondary px-3 py-1.5 text-xs"
                     >
                       Mở tab mới <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -638,7 +636,7 @@ export const ModulePage: React.FC = () => {
                 <iframe
                   title={selectedPdf.title}
                   src={pdfUrl}
-                  className="w-full h-[78vh] bg-slate-200 dark:bg-slate-950"
+                  className="w-full h-[78vh] bg-subtle"
                 />
               )}
             </>
@@ -647,12 +645,9 @@ export const ModulePage: React.FC = () => {
       )}
 
       {/* Prev / Next Footer Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
         {prevMod ? (
-          <Link
-            to={`/module/${prevMod.id}`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-sm font-semibold transition-colors"
-          >
+          <Link to={`/module/${prevMod.id}`} className="btn-secondary px-4 py-2.5 text-sm">
             <ChevronLeft className="w-4 h-4" />
             <span>
               Module {prevMod.number}: {prevMod.title}
@@ -663,21 +658,15 @@ export const ModulePage: React.FC = () => {
         )}
 
         {nextMod ? (
-          <Link
-            to={`/module/${nextMod.id}`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors"
-          >
+          <Link to={`/module/${nextMod.id}`} className="btn-primary px-4 py-2.5 text-sm">
             <span>
               Tiếp theo — Module {nextMod.number}: {nextMod.title}
             </span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         ) : (
-          <Link
-            to="/quiz"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors"
-          >
-            <span>Hoàn tất lộ trình! Vào Phòng Thi Thử</span>
+          <Link to="/final-exam" className="btn-primary px-4 py-2.5 text-sm">
+            <span>Hoàn tất lộ trình — Vào Ôn Thi Cuối Kỳ</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         )}

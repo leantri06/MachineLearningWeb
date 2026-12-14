@@ -89,7 +89,7 @@ Lecturer: Duc Dung Nguyen, PhD. Contact: nddung@hcmut.edu.vn  Machine Learning  
 --- PAGE 14 ---
 Maximum margin classiﬁers
 • Maximum margin:
- 1  
+ 1  
 arg max  minn(tn.(w.xn + b))
 w,b  ||w||
 with the constraint:

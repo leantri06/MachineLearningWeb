@@ -8,7 +8,7 @@ Giới thiệu vềHọc Máy (Bài tập vềnhà)
 TS. Trương Vĩnh Lân
 1. Tính toán Ma trận Nhầm lẫn
 Cho ma trận nhầm lẫn sau cho một bài toán phân loại nhịphân:
-80  10 
+80  10 
 5  105
 trong đó các hàng đại diện cho Lớp Dương tính Thực tếvà Lớp Âm
 tính Thực tế, các cột đại diện cho Lớp Dương tính Dựđoán và Lớp

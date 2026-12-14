@@ -12,12 +12,14 @@ import { module09 } from './module09';
 import { module10 } from './module10';
 import { module11 } from './module11';
 import { module12 } from './module12';
+import { module13 } from './module13';
 
 export const modules: CourseModule[] = [
   module00,
   module01,
   module02,
   module03,
+  module13,
   module04,
   module05,
   module06,

@@ -361,7 +361,7 @@ maxp(y1, y2, ..., yT , x1, x2, ..., xT ) = max max p(y1, y2, ..., yT , x1, x2, .
 y1:T  yT y1:T −1
 = max max {p(xT |yT ).p(yT |yT −1)p(y1, ..., yT −1, x1, x2, ..., xT −1)}
 yT y1:T −1
-  
+  
 = maxmax p(xT |yT ).p(yT |yT −1) max p(y1, ..., yT −1, x2, ..., xT −1)
 yT yT −1  y1:T −2
 Lecturer: Duc Dung Nguyen, PhD. Contact: nddung@hcmut.edu.vn  Machine Learning  21 / 35
@@ -372,7 +372,7 @@ maxp(y1, y2, ..., yT , x1, x2, ..., xT ) = max max p(y1, y2, ..., yT , x1, x2, .
 y1:T  yT y1:T −1
 = max max {p(xT |yT ).p(yT |yT −1)p(y1, ..., yT −1, x1, x2, ..., xT −1)}
 yT y1:T −1
-  
+  
 = maxmax p(xT |yT ).p(yT |yT −1) max p(y1, ..., yT −1, x2, ..., xT −1)
 yT yT −1  y1:T −2
 • Dynamic programming:

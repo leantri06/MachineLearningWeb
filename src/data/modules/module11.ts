@@ -2,17 +2,23 @@ import { CourseModule } from '../../types/course';
 
 export const module11: CourseModule = {
   id: 'm11',
-  number: 11,
+  number: 12,
   part: 'deeplearning',
   title: 'Tối Ưu Hóa Huấn Luyện Mô Hình Sâu',
   englishTitle: 'Optimization for Training Deep Models',
   subtitle:
-    'Phân biệt Học máy và Tối ưu thuần túy, các thách thức bề mặt hàm mất mát (Ill-conditioning, Saddle points, Cliffs), các thuật toán SGD, Momentum, Nesterov, Khởi tạo trọng số, AdaGrad, RMSProp, Adam, Phương pháp bậc hai, cùng Huber Loss, Focal Loss và Cosine Annealing.',
-  estimatedMinutes: 130,
+    'Phân biệt Học máy và Tối ưu thuần túy, thách thức bề mặt hàm mất mát, SGD, Momentum, Nesterov, AdaGrad, RMSProp, Adam, các optimizer hiện đại (AdamW, Nadam, Adafactor, LAMB, SAM, Lion), Huber/Focal Loss, BCE-Logits & Cosine Annealing.',
+  estimatedMinutes: 145,
   prerequisites: ['m09', 'm10'],
   pdfResources: [
     {
-      title: 'Ch05 - Optimization for Training Deep Models',
+      title: 'Slide 2026: Training Algorithms (C3-TrainingANN)',
+      filename: 'C3-TrainingANN.pdf',
+      type: 'slide',
+      pageCount: 64,
+    },
+    {
+      title: 'Slide gốc: Ch05 - Optimization for Training Deep Models',
       filename: 'Ch05-Optimization for Training Deep Models.pdf',
       type: 'slide',
       pageCount: 52,
@@ -480,7 +486,8 @@ $$\eta_t = \eta_{\min} + \frac{1}{2}(\eta_{\max} - \eta_{\min})\left(1 + \cos\le
 - Tại $t = T_{\max}/2$: $\cos(\pi/2) = 0 \implies \eta_{T_{\max}/2} = \frac{\eta_{\max} + \eta_{\min}}{2}$.
 - Tại $t = T_{\max}$: $\cos(\pi) = -1 \implies \eta_{T_{\max}} = \eta_{\min}$.
 
-**Lợi ích so với Step Decay:** Không cần chọn thủ công các mốc nhảy bậc (milestones), tránh sụt giảm đột ngột làm xáo trộn quỹ đạo tối ưu, và giữ tốc độ học lớn ở giai đoạn đầu giúp thoát các cực tiểu nông trước khi tinh chỉnh mịn ở cuối chu kỳ.`,
+**Lợi ích so với Step Decay:** Không cần chọn thủ công các mốc nhảy bậc (milestones), tránh sụt giảm đột ngột làm xáo trộn quỹ đạo tối ưu, và giữ tốc độ học lớn ở giai đoạn đầu giúp thoát các cực tiểu nông trước khi tinh chỉnh mịn ở cuối chu kỳ. Ngoài ra, **Warm Restarts (C3-TrainingANN.pdf p.55)** định kỳ đặt lại $\eta$ lên cao để thoát cực tiểu sắc, và **BCE-with-Logits (C3-TrainingANN.pdf p.9)** tính ổn định số học trực tiếp từ logit $z_i$ tránh tràn số $e^{-z_i}$:
+$$L_{\text{BCE-Logits}} = \frac{1}{n}\sum_{i=1}^n \Big(\max(0, z_i) - y_i z_i + \log\big(1 + e^{-|z_i|}\big)\Big)$$`,
       formulas: [
         {
           label: 'Huber Loss',
@@ -506,6 +513,68 @@ $$\eta_t = \eta_{\min} + \frac{1}{2}(\eta_{\max} - \eta_{\min})\left(1 + \cos\le
       commonPitfalls: [
         String.raw`Dùng $\log_{10}$ thay vì logarit tự nhiên $\ln$ khi tính Cross-Entropy và Focal Loss — trong Deep Learning và PyTorch/TensorFlow, $\log$ mặc định luôn là $\ln$.`,
         String.raw`Quên nhân $1/2$ trong nhánh $|e| > \delta$ của Huber Loss: $\delta(|e| - \frac{1}{2}\delta)$, phần $-\frac{1}{2}\delta^2$ là hằng số ghép nối để hàm liên tục tại $|e| = \delta$.`,
+      ],
+    },
+    {
+      id: 'm11-s8',
+      title: '8. Thế Hệ Optimizer Hiện Đại: AdamW, Nadam, Adafactor, LAMB, SAM & Lion',
+      englishTerms: [
+        'AdamW (Decoupled Weight Decay)',
+        'Nadam',
+        'Adafactor',
+        'LAMB',
+        'Sharpness-Aware Minimization (SAM)',
+        'Lion',
+        'Linear Scaling Rule',
+      ],
+      slidePages: 'C3-TrainingANN.pdf p.43–52, 60–64',
+      whyItMatters: String.raw`Slide **C3-TrainingANN.pdf** cập nhật bức tranh tối ưu hiện đại cho Transformer, LLM và Vision Backbone: giải thích tại sao **AdamW** thay thế Adam làm mặc định toàn ngành, cách **Adafactor/Lion** tiết kiệm VRAM cho mô hình tỷ tham số, **LAMB** huấn luyện batch cực lớn $>1\text{k}$, và **SAM** chủ động tìm cực tiểu phẳng (flat minima) để tổng quát hóa vượt trội.`,
+      intuition: String.raw`Tại sao cộng $L_2$ trực tiếp vào hàm mất mát của Adam lại bị hỏng? Vì Adam chia gradient cho $\sqrt{\hat{v}_t}$: trọng số có gradient lịch sử lớn bị chia cho số lớn, nên lực phạt $L_2$ tác động lên nó bị teo nhỏ theo! **AdamW** tách rời hoàn toàn bước co trọng số $(1 - \eta\lambda)\theta$ ra khỏi bước chuẩn hóa thích nghi của Adam — giúp mọi trọng số chịu tỷ lệ suy giảm công bằng và chuẩn xác hơn hẳn.`,
+      mathContent: String.raw`### 8.1 AdamW — Decoupled Weight Decay (C3-TrainingANN.pdf p.43–46)
+
+- **Vấn đề của Adam + L2 truyền thống:** Cộng $\frac{\lambda}{2}\|\theta\|_2^2$ vào $L(\theta)$ làm $g_t^{\text{total}} = g_t + \lambda\theta_{t-1}$ đi chung qua phép chia $\frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}$, khiến tác dụng co trọng số bị méo mó không đồng đều (thậm chí ở bước $t=1$, cả tử và mẫu đều chia chính trị tuyệt đối của $g_1^{\text{total}}$ làm triệt tiêu độ lớn lực phạt!).
+- **Công thức cập nhật AdamW (tách rời Weight Decay):**
+$$\theta_t = (1 - \eta\lambda)\,\theta_{t-1} - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
+  - Mặc định Transformer: $\eta \in [2\times 10^{-4}, 10^{-3}]$, $\beta_1=0.9, \beta_2=0.999, \epsilon=10^{-8}, \lambda = 0.01$.
+  - Thường ghép cặp với **Cosine LR Decay + Warmup**.
+
+### 8.2 So sánh các Optimizer Hiện đại (C3-TrainingANN.pdf p.47–52, 62)
+
+| Optimizer | Cơ chế cốt lõi | Ưu điểm nổi bật | Ngữ cảnh khuyên dùng |
+|---|---|---|---|
+| **AdamW** | Tách weight decay khỏi $\hat{m}_t / \sqrt{\hat{v}_t}$ | Kiểm soát regularization chuẩn, tổng quát hóa vượt Adam | **Mặc định** cho Transformer (BERT, GPT) & Vision backbones |
+| **SGD + Momentum** | Vận tốc tích lũy $v_t = \mu v_{t-1} + g_t$ | Quán tính ổn định, thường tổng quát hóa tốt nhất ở CNN | **CNN thị giác máy tính** huấn luyện từ đầu (kèm cosine + warmup) |
+| **Nadam** | Ghép hiệu chỉnh nhìn trước Nesterov vào moment bậc 1 của Adam | Đôi khi hội tụ nhanh hơn Adam vài % | Thử thay thế Adam khi giữ nguyên LR/schedule |
+| **Adafactor** | Phân rã moment bậc 2 $v_t$ của ma trận theo thống kê hàng/cột | **Giảm mạnh bộ nhớ VRAM**, bỏ lưu full $v_t$ | Huấn luyện LLM khổng lồ (T5) bị giới hạn GPU RAM |
+| **LAMB** | Nhân thêm **Trust Ratio** theo từng lớp (layer-wise scaling) | Ổn định cập nhật khi batch size cực lớn ($B > 1024$) | Pretraining phân tán quy mô lớn (kèm warmup + cosine) |
+| **SAM** | Tối ưu 2 bước: leo ngược tìm điểm xấu nhất lân cận rồi mới đi xuống | Ép mô hình rơi vào **cực tiểu phẳng (flat minima)**, tổng quát hóa rất cao | Khi cần độ chính xác/bền vững tối đa (chi phí $\approx 2\times$/bước) |
+| **Lion** | Dùng $\operatorname{sign}(m_t)$ để cập nhật, không lưu $v_t$ | Tiết kiệm 50% bộ nhớ trạng thái optimizer so với AdamW, mạnh trên Vision | Thử nghiệm thay AdamW trên bài toán ảnh & diffusion |
+
+### 8.3 Quy tắc Thực chiến về Batch Size & Warmup (C3-TrainingANN.pdf p.52, 62)
+
+- **Batch nhỏ:** Gradient nhiễu hơn, throughput thấp hơn nhưng thường **tổng quát hóa tốt hơn**.
+- **Batch lớn:** Throughput GPU cao hơn, gradient mượt hơn nhưng dễ rơi vào sharp minima nếu không điều chỉnh lịch trình.
+- **Linear Scaling Rule:** Khi nhân kích thước batch lên $k$ lần, thường tăng tương ứng tốc độ học $\eta$ khoảng $k$ lần kết hợp **Warmup** (tăng dần $\eta$ ở những epoch/step đầu).`,
+      formulas: [
+        {
+          label: 'Cập nhật AdamW (Decoupled Weight Decay)',
+          latex: String.raw`\theta_t = (1 - \eta\lambda)\theta_{t-1} - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}`,
+          meaning: String.raw`Weight decay $(-\eta\lambda\theta_{t-1})$ được áp dụng trực tiếp lên $\theta$, tách rời khỏi mẫu số thích nghi $\sqrt{\hat{v}_t}$.`,
+        },
+        {
+          label: 'BCE-with-Logits ổn định số học',
+          latex: String.raw`L_{\text{BCE-Logits}} = \frac{1}{n}\sum_{i=1}^n \Big(\max(0, z_i) - y_i z_i + \ln(1 + e^{-|z_i|})\Big)`,
+          meaning: String.raw`Tránh tràn số (overflow) khi logit $z_i$ có trị tuyệt đối rất lớn.`,
+        },
+      ],
+      keyTakeaways: [
+        String.raw`AdamW là mặc định cho Transformer/Vision hiện đại nhờ tách Weight Decay khỏi bước chia $\sqrt{\hat{v}_t}$; còn CNN từ đầu vẫn rất mạnh với SGD+Momentum.`,
+        String.raw`Adafactor và Lion tiết kiệm mạnh bộ nhớ VRAM trạng thái optimizer; LAMB phục vụ batch $>1\text{k}$; SAM đánh đổi $2\times$ compute để tìm cực tiểu phẳng.`,
+        String.raw`Luôn kết hợp Warmup + Cosine Annealing và điều chỉnh $\eta$ theo Batch Size (Linear Scaling Rule).`,
+      ],
+      commonPitfalls: [
+        String.raw`Nghĩ tham số weight_decay trong Adam và AdamW cho cùng kết quả toán học — với Adaptive optimizer, coupled $L_2$ (Adam) khác hoàn toàn decoupled weight decay (AdamW)!`,
+        String.raw`Tăng batch size lên gấp $8\times$ mà giữ nguyên $\eta$ và không warmup khiến mô hình hội tụ chậm hoặc sụt giảm test accuracy.`,
       ],
     },
   ],
@@ -1073,6 +1142,64 @@ $$\nabla_{W^{(1)}} L = \begin{bmatrix} -0.54 & -0.27 \\ 0.405 & 0.2025 \end{bmat
           formulaHint: String.raw`$W^{(1)}_{1,1,\text{new}} = W^{(1)}_{1,1} - \eta \frac{\partial L}{\partial W^{(1)}_{1,1}}$`,
           stepByStepSolution: String.raw`- Theo half-MSE: $0.5 - 0.1(-0.27) = 0.527$.
 - Theo plain MSE: $0.5 - 0.1(-0.54) = 0.554$.`,
+        },
+      ],
+    },
+    {
+      id: 'm11-hw7',
+      title: 'Câu 7 (Bổ sung theo C3-TrainingANN.pdf): AdamW vs Adam+L2 & Label Smoothing',
+      isSupplemental: true,
+      statement: String.raw`Xét một tham số vô hướng tại bước tối ưu đầu tiên $t = 1$ (với $m_0 = 0, v_0 = 0$):
+- Giá trị ban đầu: $\theta_0 = 2.0$
+- Gradient của hàm mất mát dữ liệu: $g_1 = 0.5$
+- Siêu tham số: $\eta = 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$, hệ số weight decay $\lambda = 0.1$ (bỏ qua $\epsilon = 10^{-8}$ trong tính tay).`,
+      subQuestions: [
+        {
+          id: 'm11-hw7-a',
+          label: '7a (Adam + Coupled L2)',
+          prompt: String.raw`Nếu dùng **Adam thông thường với L2 regularization cộng vào loss** ($g_1^{\text{total}} = g_1 + \lambda\theta_0$), hãy tính giá trị $\theta_1$ sau bước $t = 1$.`,
+          checkType: 'number',
+          expectedValue: 1.9,
+          tolerance: 0.005,
+          unitOrFormatHint: 'Số thập phân (vd: 1.9)',
+          formulaHint: String.raw`Tại $t = 1$ với $m_0 = v_0 = 0$, $\hat{m}_1 = g_1^{\text{total}}$ và $\sqrt{\hat{v}_1} = |g_1^{\text{total}}|$, nên tỉ số $\hat{m}_1/\sqrt{\hat{v}_1} = \operatorname{sign}(g_1^{\text{total}})$!`,
+          stepByStepSolution: String.raw`1. Gradient tổng cộng gồm L2: $g_1^{\text{total}} = 0.5 + 0.1 \times 2.0 = 0.7$.
+2. Hiệu chỉnh độ chệch ở $t = 1$:
+- $m_1 = (1 - \beta_1) g_1^{\text{total}} \implies \hat{m}_1 = \frac{m_1}{1-\beta_1} = g_1^{\text{total}} = 0.7$.
+- $v_1 = (1 - \beta_2) (g_1^{\text{total}})^2 \implies \hat{v}_1 = \frac{v_1}{1-\beta_2} = (0.7)^2 \implies \sqrt{\hat{v}_1} = 0.7$.
+3. Do tử và mẫu khử sạch độ lớn của $g_1^{\text{total}}$, bước nhảy thành $\frac{0.7}{0.7} = 1.0$:
+$$\theta_1^{\text{Adam+L2}} = 2.0 - 0.1 \times 1.0 = \mathbf{1.9}$$
+*(Nhận xét quan trọng: Lực phạt L2 bị chuẩn hóa thích nghi xóa sạch độ lớn tại bước $t = 1$!)*`,
+        },
+        {
+          id: 'm11-hw7-b',
+          label: '7b (AdamW Decoupled)',
+          prompt: String.raw`Nếu dùng **AdamW** ($\theta_1 = (1 - \eta\lambda)\theta_0 - \eta\frac{\hat{m}_1}{\sqrt{\hat{v}_1}}$ chỉ dùng gradient dữ liệu $g_1 = 0.5$), hãy tính giá trị $\theta_1$.`,
+          checkType: 'number',
+          expectedValue: 1.88,
+          tolerance: 0.005,
+          unitOrFormatHint: 'Số thập phân (vd: 1.88)',
+          formulaHint: String.raw`$(1 - \eta\lambda)\theta_0 = (1 - 0.1 \times 0.1) \times 2.0 = 1.98$, rồi trừ $\eta \cdot \frac{\hat{m}_1}{\sqrt{\hat{v}_1}} = 0.1 \times 1.0$.`,
+          stepByStepSolution: String.raw`1. Với $g_1 = 0.5 > 0$, tương tự ta có $\frac{\hat{m}_1}{\sqrt{\hat{v}_1}} = \frac{0.5}{0.5} = 1.0$.
+2. Áp dụng công thức **AdamW** (C3-TrainingANN.pdf p.43):
+$$\theta_1^{\text{AdamW}} = (1 - 0.1 \times 0.1)(2.0) - 0.1(1.0) = 1.98 - 0.1 = \mathbf{1.88}$$
+Weight decay tác động đúng tỷ lệ $(1 - \eta\lambda)$ tách biệt khỏi chuẩn hóa gradient!`,
+        },
+        {
+          id: 'm11-hw7-c',
+          label: '7c (Label Smoothing CE)',
+          prompt: String.raw`Cho bài toán phân lớp $K = 3$ lớp, mẫu có nhãn thật là lớp $1$, xác suất dự đoán của mô hình là $p = [0.5,\; 0.3,\; 0.2]$. Áp dụng **Label Smoothing** với $\epsilon = 0.2$ theo công thức C3-TrainingANN.pdf p.12 ($y_{y_i}=1-\epsilon$, các lớp khác $\frac{\epsilon}{K-1}$), hãy tính giá trị Loss Cross-Entropy làm tròn 4 chữ số thập phân.`,
+          checkType: 'number',
+          expectedValue: 0.8359,
+          tolerance: 0.005,
+          unitOrFormatHint: 'Số thập phân 4 chữ số (vd: 0.8359)',
+          formulaHint: String.raw`Vector nhãn làm mượt là $y^{\text{smooth}} = [0.8,\; 0.1,\; 0.1]$, tính $-\sum_{k=1}^3 y_k^{\text{smooth}}\ln p_k$.`,
+          stepByStepSolution: String.raw`1. Với $K = 3, \epsilon = 0.2$ và nhãn thật là lớp $1$:
+- $y_1^{\text{smooth}} = 1 - 0.2 = 0.8$
+- $y_2^{\text{smooth}} = y_3^{\text{smooth}} = \frac{0.2}{3 - 1} = 0.1$
+2. Tính Cross-Entropy với $p = [0.5, 0.3, 0.2]$:
+$$L = -\big(0.8\ln(0.5) + 0.1\ln(0.3) + 0.1\ln(0.2)\big)$$
+$$= -\big(0.8(-0.69315) + 0.1(-1.20397) + 0.1(-1.60944)\big) = 0.55452 + 0.12040 + 0.16094 \approx \mathbf{0.8359}$$`,
         },
       ],
     },

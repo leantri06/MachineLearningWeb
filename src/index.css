@@ -5,19 +5,149 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Calm Warm Paper (Light Mode) */
+    --c-canvas: 247 246 242;       /* #F7F6F2 */
+    --c-surface: 255 255 253;      /* #FFFFFD */
+    --c-subtle: 241 239 233;       /* #F1EFE9 */
+    --c-hover: 235 232 224;        /* #EBE8E0 */
+    --c-line: 229 225 216;         /* #E5E1D8 */
+    --c-line-strong: 207 201 189;  /* #CFC9BD */
+    --c-ink: 31 35 32;             /* #1F2320 */
+    --c-ink-secondary: 84 90 85;   /* #545A55 */
+    --c-ink-muted: 128 134 128;    /* #808680 */
+
+    /* Single Calm Accent: Deep Pine-Teal */
+    --c-accent: 47 107 104;        /* #2F6B68 */
+    --c-accent-hover: 37 87 84;    /* #255754 */
+    --c-accent-soft: 234 242 241;  /* #EAF2F1 */
+    --c-accent-text: 37 89 86;     /* #255956 */
+    --c-accent-border: 199 221 218;/* #C7DDDA */
+
+    /* Restrained Earthy Semantics */
+    --c-sage: 54 120 88;           /* #367858 */
+    --c-sage-solid: 54 120 88;     /* #367858 */
+    --c-sage-soft: 238 245 240;    /* #EEF5F0 */
+    --c-sage-border: 202 224 211;  /* #CAE0D3 */
+
+    --c-sand: 148 103 45;          /* #94672D */
+    --c-sand-solid: 148 103 45;    /* #94672D */
+    --c-sand-soft: 250 245 235;    /* #FAF5EB */
+    --c-sand-border: 232 217 187;  /* #E8D9BB */
+
+    --c-clay: 164 74 68;           /* #A44A44 */
+    --c-clay-soft: 250 240 239;    /* #FAF0EF */
+    --c-clay-border: 234 205 202;  /* #EACDCA */
+
+    --c-mist: 63 101 130;          /* #3F6582 */
+    --c-mist-soft: 238 243 247;    /* #EEF3F7 */
+    --c-mist-border: 205 219 230;  /* #CDDBE6 */
+  }
+
+  .dark {
+    /* Calm Soft Charcoal (Dark Mode) */
+    --c-canvas: 22 24 27;          /* #16181B */
+    --c-surface: 29 32 37;         /* #1D2025 */
+    --c-subtle: 36 40 46;          /* #24282E */
+    --c-hover: 44 49 57;           /* #2C3139 */
+    --c-line: 47 52 60;            /* #2F343C */
+    --c-line-strong: 66 73 84;     /* #424954 */
+    --c-ink: 232 234 237;          /* #E8EAED */
+    --c-ink-secondary: 165 172 181;/* #A5ACB5 */
+    --c-ink-muted: 117 125 136;    /* #757D88 */
+
+    /* Soft Eucalyptus Teal */
+    --c-accent: 58 125 121;        /* #3A7D79 */
+    --c-accent-hover: 48 109 105;  /* #306D69 */
+    --c-accent-soft: 32 49 49;     /* #203131 */
+    --c-accent-text: 129 191 186;  /* #81BFBA */
+    --c-accent-border: 53 84 83;   /* #355453 */
+
+    /* Restrained Semantics (Dark) */
+    --c-sage: 122 186 151;         /* #7ABA97 */
+    --c-sage-solid: 47 110 80;     /* #2F6E50 */
+    --c-sage-soft: 31 45 39;       /* #1F2D27 */
+    --c-sage-border: 50 78 65;     /* #324E41 */
+
+    --c-sand: 212 173 114;         /* #D4AD72 */
+    --c-sand-solid: 145 102 44;    /* #91662C */
+    --c-sand-soft: 47 41 31;       /* #2F291F */
+    --c-sand-border: 80 67 47;     /* #50432F */
+
+    --c-clay: 214 135 129;         /* #D68781 */
+    --c-clay-soft: 49 34 34;       /* #312222 */
+    --c-clay-border: 83 54 53;     /* #533635 */
+
+    --c-mist: 136 175 202;         /* #88AFCA */
+    --c-mist-soft: 32 43 52;       /* #202B34 */
+    --c-mist-border: 53 73 89;     /* #354959 */
+  }
+
   html {
     scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Be Vietnam Pro", Inter, system-ui, sans-serif;
+  }
+
+  .katex {
+    font-size: 1.03em;
   }
 
   .katex-display {
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0.5rem 0.25rem;
-    margin: 0.75rem 0;
+    padding: 0.45rem 0.25rem;
+    margin: 0.5rem 0;
   }
 }
 
-/* Custom scrollbar */
+@layer components {
+  .surface-card {
+    @apply rounded-2xl bg-surface border border-line shadow-card;
+  }
+
+  /* Calm editorial callouts: thin left accent bar + whisper-soft surface */
+  .callout-mist {
+    @apply rounded-xl bg-mist-soft/75 border border-mist-border/70 border-l-[3px] border-l-mist p-4;
+  }
+
+  .callout-sand {
+    @apply rounded-xl bg-sand-soft/75 border border-sand-border/70 border-l-[3px] border-l-sand p-4;
+  }
+
+  .callout-sage {
+    @apply rounded-xl bg-sage-soft/75 border border-sage-border/70 border-l-[3px] border-l-sage p-4;
+  }
+
+  .callout-clay {
+    @apply rounded-xl bg-clay-soft/75 border border-clay-border/70 border-l-[3px] border-l-clay p-4;
+  }
+
+  .callout-accent {
+    @apply rounded-xl bg-accent-soft/70 border border-accent-border/70 border-l-[3px] border-l-accent p-4;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-accent-hover text-white font-semibold transition-colors;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-surface hover:bg-subtle text-ink border border-line-strong font-medium transition-colors;
+  }
+
+  .btn-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-subtle hover:bg-hoverbg text-ink-secondary hover:text-ink font-medium transition-colors;
+  }
+
+  .input-calm {
+    @apply rounded-xl bg-canvas border border-line-strong text-ink placeholder:text-ink-muted outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 transition-all;
+  }
+}
+
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -28,15 +158,15 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
+  background: rgb(var(--c-ink-muted) / 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.55);
+  background: rgb(var(--c-ink-muted) / 0.45);
 }
 
-/* Print styles for Cheat Sheet */
+/* Print styles for Cheat Sheet & Final Exam */
 @media print {
   .no-print {
     display: none !important;

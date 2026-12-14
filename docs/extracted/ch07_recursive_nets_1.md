@@ -112,7 +112,7 @@ Teacher forcing
 • A procedure that emerges from the maximum likelihood criterion: during training, the
 model receives the ground truth output y(t) as input at time t + 1.
 • The conditional maximum likelihood criterion is
-log py(1), y(2)|x(1), x(2) = log py(2)|y(1), x(1), x(2) + log py(1)|x(1), x(2)  (2)
+log py(1), y(2)|x(1), x(2) = log py(2)|y(1), x(1), x(2) + log py(1)|x(1), x(2)  (2)
 • During training: feeding the model’s own output back into itself → these connections
 should be fed with the target values specifying what the correct output should be
 Lecturer: DucDungNguyen,PhD.Contact: nddung@hcmut.edu.vn  DeepLearning  14/47
@@ -167,11 +167,11 @@ Back-propagation
 • Starting from the end of the sequence
 • At the final time step τ , h(τ) only has o(τ) as a descendent, so its gradient is simple:
 ⊤   ∂o  ⊤
-∂h(t+1)    (t) 
+∂h(t+1)    (t) 
 ∇ (t)L =  (∇ (t+1)L) +  (∇ (t)L)
 h  ∂h(t)  h  ∂h(t)  o
 (5)
-    2
+    2
 = W⊤(∇  L)diag 1 − h(t+1)  + V ⊤(∇  L)
 h(t+1)  o(t)
 Lecturer: DucDungNguyen,PhD.Contact: nddung@hcmut.edu.vn  DeepLearning  20/47
@@ -188,12 +188,12 @@ Lecturer: DucDungNguyen,PhD.Contact: nddung@hcmut.edu.vn  DeepLearning  21/47
 --- PAGE 25 ---
 Computing the Gradient in a Recurrent Neural Network
 The gradient on the remaining parameters
-∂o(t)⊤
+∂o(t)⊤
 ∇ L = X  ∇  L = X∇  L
 c  ∂c  o(t)  o(t)
 t  t
-∂h(t)⊤    2
-∇ L = X  ∇  L = Xdiag 1 − h(t)  ∇  L  (6)
+∂h(t)⊤    2
+∇ L = X  ∇  L = Xdiag 1 − h(t)  ∇  L  (6)
 b  ∂b(t)  h(t)  h(t)
 t  t
 ∂L !
@@ -210,7 +210,7 @@ Computing the Gradient in a Recurrent Neural Network
 W  (t)  W (t)
 t  ∂h
 i  i
-    2  ⊤
+    2  ⊤
 = Xdiag 1 − h(t)  (∇  L)h(t−1)
 h(t)
 t  (7)
@@ -219,7 +219,7 @@ t  (7)
 U  (t)  U(t)
 t  ∂h
 i  i
-    2  ⊤
+    2  ⊤
 = Xdiag 1 − h(t)  (∇  L)x(t)
 h(t)
 t
@@ -386,7 +386,7 @@ i   i  i,j j  i,j j  
 j  j
 • Output gate q(t)
 i
-h(t) = tanhs(t)q(t)  (11)
+h(t) = tanhs(t)q(t)  (11)
 i  i  i
   
 q(t) = σ bo + XUo x(t) + XWo h(t−1)  (12)

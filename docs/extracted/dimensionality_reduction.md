@@ -111,7 +111,7 @@ Lecturer: Duc Dung Nguyen, PhD. Contact: nddung@hcmut.edu.vn  Machine Learning  
 Review of Vector and Matrix calculus
 • Proposition 3: A is symmetric
 α = xTAx
-∂αT
+∂αT
 = 2Ax
 ∂x
 x is n × 1 A is n × n, A does not depend on x

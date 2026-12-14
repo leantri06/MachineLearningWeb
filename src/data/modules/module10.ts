@@ -2,20 +2,26 @@ import { CourseModule } from '../../types/course';
 
 export const module10: CourseModule = {
   id: 'm10',
-  number: 10,
+  number: 11,
   part: 'deeplearning',
   title: 'Chính Quy Hóa Trong Học Sâu (Regularization & Dropout)',
   englishTitle: 'Regularization in Deep Learning',
   subtitle:
-    'Kiểm soát overfitting qua đánh đổi Bias–Variance: chuẩn phạt L2 (Hessian eigenvector scaling) vs L1 (độ thưa), tối ưu có ràng buộc KKT, Dataset Augmentation, Noise Injection, Semi-Supervised, Multitask, Early Stopping, Parameter Sharing và Dropout.',
-  estimatedMinutes: 120,
+    'Kiểm soát overfitting qua đánh đổi Bias–Variance: chuẩn phạt L2 vs L1, tối ưu có ràng buộc KKT, Dataset Augmentation, Noise Injection, Early Stopping, Parameter Sharing, Dropout, BatchNorm/LayerNorm & Label Smoothing.',
+  estimatedMinutes: 130,
   prerequisites: ['m09'],
   pdfResources: [
     {
-      title: 'Regularization in Deep Learning (Slide bài giảng)',
+      title: 'Slide gốc: Ch04 - Regularization in Deep Learning',
       filename: 'Ch04-Regularization.pdf',
       type: 'slide',
       pageCount: 37,
+    },
+    {
+      title: 'Slide 2026: Training Algorithms (Norm, Dropout, Label Smoothing)',
+      filename: 'C3-TrainingANN.pdf',
+      type: 'slide',
+      pageCount: 64,
     },
   ],
   sections: [
@@ -370,6 +376,62 @@ Lấy trung bình toàn bộ $2^n$ mặt nạ $\sum_\mu p(\mu) p(y|x, \mu)$ là 
       commonPitfalls: [
         String.raw`Quên tắt Dropout khi đánh giá (` + String.raw`\mathrm{model.eval()}` + String.raw` trong PyTorch): khiến dự đoán trên tập Test bị ngẫu nhiên và sai lệch mạnh.`,
         String.raw`Áp dụng cả chia $\frac{1}{1-p}$ lúc Train lẫn nhân $(1-p)$ lúc Test (hoặc quên cả hai!), làm sai biên độ kích hoạt ở pha suy luận.`,
+      ],
+    },
+    {
+      id: 'm10-s7',
+      title: '7. Chuẩn hóa Kích hoạt (BatchNorm vs LayerNorm) & Làm mượt Nhãn (Label Smoothing)',
+      englishTerms: [
+        'Batch Normalization',
+        'Layer Normalization',
+        'Internal Covariate Shift',
+        'Label Smoothing',
+      ],
+      slidePages: 'C3-TrainingANN.pdf p.12, 54–58',
+      whyItMatters: String.raw`Trong mạng sâu hiện đại (CNN, Transformer), chỉ dùng L2 hay Dropout thường chưa đủ ổn định quá trình học: phân phối đầu vào của các lớp sâu biến đổi liên tục sau mỗi bước cập nhật, còn nhãn one-hot cứng $(1, 0, \dots, 0)$ đẩy mô hình tới sự tự tin thái quá. **Normalization** làm phẳng bề mặt hàm mất mát để dùng learning rate lớn hơn, còn **Label Smoothing** kìm hãm độ tự tin quá mức của đầu ra Softmax.`,
+      intuition: String.raw`- **BatchNorm vs LayerNorm:** Hãy tưởng tượng một bảng điểm gồm $B$ sinh viên (hàng) và $D$ môn học (cột). **BatchNorm** chuẩn hóa điểm theo *từng cột môn học* trên toàn bộ nhóm $B$ sinh viên (nên phụ thuộc cỡ batch $B$); còn **LayerNorm** chuẩn hóa điểm theo *từng hàng sinh viên* trên $D$ môn học (độc lập hoàn toàn với batch size!).
+- **Label Smoothing:** Thay vì ép mạng phải chắc chắn $100\%$ ảnh này là "Mèo" ($[1, 0, 0]$) — buộc logit phải chạy tới $+\infty$ — ta bảo mạng rằng "$90\%$ là Mèo, chia nhẹ $10\%$ cho các lớp khác" ($[0.9, 0.05, 0.05]$), giúp biểu diễn lớp gọn và tổng quát hóa tốt hơn.`,
+      mathContent: String.raw`### 7.1 Batch Normalization vs Layer Normalization (C3-TrainingANN.pdf p.57)
+
+Cả hai kỹ thuật đều chuẩn hóa kích hoạt về trung bình $0$, phương sai $1$ rồi biến đổi affine bằng cặp tham số học được $(\gamma, \beta)$:
+$$\hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}}, \qquad y = \gamma \hat{x} + \beta$$
+
+| Tiêu chí | BatchNorm | LayerNorm |
+|---|---|---|
+| **Trục chuẩn hóa** | Theo **chiều Batch** (mỗi kênh/đặc trưng trên $B$ mẫu) | Theo **chiều Đặc trưng** (mỗi mẫu đơn lẻ trên $D$ đặc trưng) |
+| **Phụ thuộc Batch Size** | **Có** (kém ổn định khi $B$ quá nhỏ; dùng running mean/var lúc Test) | **Không** (Train và Test hành xử giống hệt nhau) |
+| **Kiến trúc sở trường** | **CNN** (Thị giác máy tính) | **Transformer (BERT, GPT), RNN** |
+| **Tác dụng phụ trợ** | Làm mượt bề mặt loss, cho phép $\eta$ lớn hơn & đóng vai trò nhiễu chính quy nhẹ | Ổn định lan truyền trong chuỗi dài & attention |
+
+### 7.2 Làm mượt Nhãn (Label Smoothing — C3-TrainingANN.pdf p.12)
+
+Với bài toán phân loại $K$ lớp, nhãn cứng one-hot $y_i$ có $y_{i, y_i} = 1$ và $y_{i, k} = 0$ ($k \neq y_i$). Với tham số làm mượt $\epsilon \in (0, 1)$ (thường $\epsilon = 0.1$):
+$$y_{i, y_i}^{\text{smooth}} = 1 - \epsilon, \qquad y_{i, k}^{\text{smooth}} = \frac{\epsilon}{K - 1} \quad (\forall k \neq y_i)$$
+*(Chú ý tổng $\sum_{k=1}^K y_{i, k}^{\text{smooth}} = (1-\epsilon) + (K-1)\frac{\epsilon}{K-1} = 1$; trong một số thư viện như PyTorch dùng quy ước $(1-\epsilon)y_i + \frac{\epsilon}{K}$, khi làm bài theo slide HCMUT C3-TrainingANN.pdf p.12 nhớ dùng đúng dạng $\frac{\epsilon}{K-1}$ cho các lớp sai!)*
+
+Hàm mất mát Cross-Entropy khi đó trở thành:
+$$L_{\text{LS}} = -\frac{1}{n}\sum_{i=1}^n \sum_{k=1}^K y_{i,k}^{\text{smooth}} \ln p_{i,k}$$
+Việc này ngăn các trọng số lớp cuối phình to vô hạn để đẩy $\text{softmax}(z)_{y_i} \to 1$, từ đó giảm Overfitting và cải thiện độ hiệu chuẩn xác suất (model calibration).`,
+      formulas: [
+        {
+          label: 'Chuẩn hóa Kích hoạt tổng quát',
+          latex: String.raw`\hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}}, \qquad y = \gamma \hat{x} + \beta`,
+          meaning: String.raw`BatchNorm tính $(\mu, \sigma^2)$ qua trục batch; LayerNorm tính qua trục đặc trưng của từng mẫu.`,
+        },
+        {
+          label: 'Label Smoothing (Slide C3-TrainingANN p.12)',
+          latex: String.raw`y_{i, y_i}^{\text{smooth}} = 1 - \epsilon, \qquad y_{i, k}^{\text{smooth}} = \frac{\epsilon}{K - 1} \; (k \neq y_i)`,
+          meaning: String.raw`Chống quá tự tin (overconfidence) và cải thiện khả năng tổng quát hóa.`,
+        },
+      ],
+      keyTakeaways: [
+        String.raw`Normalization làm mượt bề mặt tối ưu hóa, giúp tăng tốc độ học $\eta$ an toàn hơn.`,
+        String.raw`BatchNorm hợp CNN và phụ thuộc kích thước batch; LayerNorm độc lập batch size và là chuẩn mực trong Transformer.`,
+        String.raw`Label Smoothing thay nhãn cứng $1/0$ bằng $1-\epsilon$ và $\frac{\epsilon}{K-1}$, giúp tránh logit bùng nổ và giảm overfit.`,
+      ],
+      commonPitfalls: [
+        String.raw`Quên chuyển BatchNorm sang chế độ eval() lúc Test khiến mô hình dùng thống kê của chính batch test nhỏ thay vì running mean/var đã học.`,
+        String.raw`Dùng nhầm công thức phân bổ $\epsilon/K$ thay vì $\epsilon/(K-1)$ cho các lớp khác nhãn đúng khi tính tay theo slide HCMUT C3-TrainingANN.pdf p.12.`,
       ],
     },
   ],

@@ -1,28 +1,26 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  BookOpen,
   Calculator,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Compass,
   Download,
+  FileCheck2,
   FileText,
   GraduationCap,
   Layers,
   Menu,
   Moon,
   Search,
-  Sparkles,
   Sun,
   Upload,
   X,
 } from 'lucide-react';
 import { modules } from '../../data/modules';
 import { useLearning } from '../../context/LearningContext';
-import { CourseModule, ModuleId } from '../../types/course';
+import { CourseModule } from '../../types/course';
 import { flashcards } from '../../data/flashcards';
+import { finalExamTopics } from '../../data/finalExam';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -57,7 +55,6 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Ctrl+K shortcut for global search
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -116,6 +113,52 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       }
     }
 
+    for (const topic of finalExamTopics) {
+      if (
+        topic.title.toLowerCase().includes(q) ||
+        topic.englishTitle.toLowerCase().includes(q) ||
+        topic.shortTitle.toLowerCase().includes(q) ||
+        topic.summary.toLowerCase().includes(q) ||
+        topic.examWeightNote.toLowerCase().includes(q)
+      ) {
+        results.push({
+          type: `Ôn Cuối Kỳ • ${topic.badge}`,
+          title: topic.title,
+          subtitle: topic.englishTitle,
+          to: `/final-exam?topic=${topic.id}`,
+        });
+      }
+      for (const qa of topic.theoryQA) {
+        if (
+          qa.question.toLowerCase().includes(q) ||
+          qa.modelAnswer.toLowerCase().includes(q)
+        ) {
+          results.push({
+            type: `Lý Thuyết Ý a,b • ${topic.shortTitle}`,
+            title: qa.question.replace(/\*\*|\$/g, '').slice(0, 72),
+            subtitle: `${qa.tag} • ${topic.title}`,
+            to: `/final-exam?topic=${topic.id}`,
+          });
+        }
+      }
+      for (const st of topic.subTypes) {
+        for (const ex of st.exercises) {
+          if (
+            ex.title.toLowerCase().includes(q) ||
+            ex.statement.toLowerCase().includes(q) ||
+            ex.tags.some((t) => t.toLowerCase().includes(q))
+          ) {
+            results.push({
+              type: `Bài Tự Luận • ${ex.code}`,
+              title: ex.title,
+              subtitle: `${topic.shortTitle} • ${st.code}`,
+              to: `/final-exam?topic=${topic.id}`,
+            });
+          }
+        }
+      }
+    }
+
     for (const fc of flashcards) {
       if (
         fc.frontTitle.toLowerCase().includes(q) ||
@@ -149,7 +192,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     const reader = new FileReader();
     reader.onload = () => {
       const ok = importProgressJson(String(reader.result ?? ''));
-      setImportMsg(ok ? 'Đã khôi phục tiến độ!' : 'File JSON không hợp lệ.');
+      setImportMsg(ok ? 'Đã khôi phục tiến độ.' : 'File JSON không hợp lệ.');
       setTimeout(() => setImportMsg(null), 3000);
     };
     reader.readAsText(file);
@@ -179,31 +222,31 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         key={mod.id}
         to={`/module/${mod.id}`}
         onClick={() => setSidebarOpen(false)}
-        className={`group flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
+        className={`group flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] transition-colors ${
           active
-            ? 'bg-indigo-600 text-white shadow-sm'
-            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+            ? 'bg-accent-soft text-accent-text font-semibold border border-accent-border/70'
+            : 'text-ink-secondary hover:bg-subtle hover:text-ink border border-transparent'
         }`}
       >
         <span
-          className={`flex-shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold ${
+          className={`flex-shrink-0 w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-mono font-semibold transition-colors ${
             active
-              ? 'bg-white/20 text-white'
+              ? 'bg-accent text-white'
               : comp.pct === 100
-              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-              : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+              ? 'bg-sage-soft text-sage'
+              : 'bg-subtle text-ink-muted group-hover:text-ink'
           }`}
         >
           {comp.pct === 100 ? <CheckCircle2 className="w-3.5 h-3.5" /> : mod.number}
         </span>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-medium">{mod.title}</div>
+          <div className="truncate leading-snug">{mod.title}</div>
           <div
             className={`text-[11px] truncate ${
-              active ? 'text-indigo-100' : 'text-slate-400 dark:text-slate-500'
+              active ? 'text-accent-text/75' : 'text-ink-muted'
             }`}
           >
-            {comp.pct}% • {mod.englishTitle}
+            {comp.pct}% · {mod.englishTitle}
           </div>
         </div>
       </Link>
@@ -211,49 +254,52 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex bg-canvas text-ink">
       {/* Mobile backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden no-print"
+          className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-[2px] lg:hidden no-print"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-72 flex-shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-200 ${
+        className={`no-print fixed lg:sticky top-0 left-0 z-50 h-screen w-[276px] flex-shrink-0 bg-surface border-r border-line flex flex-col transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        {/* Brand Header */}
+        <div className="px-4 h-14 border-b border-line flex items-center justify-between">
           <Link to="/" onClick={() => setSidebarOpen(false)} className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold shadow">
+            <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white font-display font-bold text-xs tracking-tight">
               ML
             </div>
             <div>
-              <div className="font-bold text-sm leading-tight">ML Zero-to-Hero</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">HCMUT • 13 Modules</div>
+              <div className="font-display font-bold text-sm leading-tight text-ink">
+                ML Zero-to-Hero
+              </div>
+              <div className="text-[11px] text-ink-muted">HCMUT · {modules.length} Modules</div>
             </div>
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="lg:hidden p-1.5 rounded-lg text-ink-secondary hover:bg-subtle"
             aria-label="Đóng menu"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Overall progress bar */}
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
+        <div className="px-4 py-3 border-b border-line bg-canvas/50">
           <div className="flex items-center justify-between text-xs mb-1.5">
-            <span className="font-medium text-slate-600 dark:text-slate-400">Tiến độ toàn khóa</span>
-            <span className="font-bold text-indigo-600 dark:text-indigo-400">{overallStats.pct}%</span>
+            <span className="font-medium text-ink-secondary">Tiến độ toàn khóa</span>
+            <span className="font-mono font-semibold text-accent-text">{overallStats.pct}%</span>
           </div>
-          <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div className="h-1.5 rounded-full bg-subtle overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300"
+              className="h-full rounded-full bg-accent transition-all duration-300"
               style={{ width: `${overallStats.pct}%` }}
             />
           </div>
@@ -261,47 +307,50 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
 
         {/* Nav links */}
         <nav className="flex-1 overflow-y-auto p-3 space-y-5">
-          <div>
+          <div className="space-y-1">
             <Link
               to="/"
               onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium ${
+              className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] transition-colors ${
                 location.pathname === '/'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-accent-soft text-accent-text font-semibold border border-accent-border/70'
+                  : 'text-ink-secondary hover:bg-subtle hover:text-ink border border-transparent font-medium'
               }`}
             >
               <Compass className="w-4 h-4" />
               Tổng quan & Lộ trình
             </Link>
+
+            <Link
+              to="/final-exam"
+              onClick={() => setSidebarOpen(false)}
+              className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-[13.5px] transition-colors ${
+                location.pathname === '/final-exam'
+                  ? 'bg-accent text-white font-semibold'
+                  : 'bg-accent-soft/65 text-accent-text border border-accent-border/70 hover:bg-accent-soft font-semibold'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <FileCheck2 className="w-4 h-4 flex-shrink-0" />
+                <span className="truncate">Ôn Thi Cuối Kỳ (9 Dạng)</span>
+              </span>
+              <span
+                className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md flex-shrink-0 ${
+                  location.pathname === '/final-exam'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-surface text-accent-text border border-accent-border/70'
+                }`}
+              >
+                5×4
+              </span>
+            </Link>
           </div>
 
           <div>
-            <div className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Nền tảng Toán học
-            </div>
-            <div className="space-y-1">{foundationMods.map(renderModuleNav)}</div>
-          </div>
-
-          <div>
-            <div className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Phần I: Học Máy Cổ Điển
-            </div>
-            <div className="space-y-1">{classicalMods.map(renderModuleNav)}</div>
-          </div>
-
-          <div>
-            <div className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Phần II: Học Sâu (Deep Learning)
-            </div>
-            <div className="space-y-1">{dlMods.map(renderModuleNav)}</div>
-          </div>
-
-          <div>
-            <div className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            <div className="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
               Phòng Luyện Thi
             </div>
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {[
                 { to: '/generator', icon: Calculator, label: 'Sinh bài tập vô hạn' },
                 { to: '/quiz', icon: GraduationCap, label: 'Trắc nghiệm & Thi thử' },
@@ -315,32 +364,51 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                     key={item.to}
                     to={item.to}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13.5px] transition-colors ${
                       active
-                        ? 'bg-violet-600 text-white shadow-sm'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                        ? 'bg-accent-soft text-accent-text font-semibold border border-accent-border/70'
+                        : 'text-ink-secondary hover:bg-subtle hover:text-ink border border-transparent font-medium'
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
-                    <span>{item.label}</span>
+                    <Icon className="w-4 h-4 flex-shrink-0" />
+                    <span className="truncate">{item.label}</span>
                   </Link>
                 );
               })}
             </div>
           </div>
+
+          <div>
+            <div className="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              Nền tảng Toán học
+            </div>
+            <div className="space-y-0.5">{foundationMods.map(renderModuleNav)}</div>
+          </div>
+
+          <div>
+            <div className="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              Phần I · Học Máy Cổ Điển
+            </div>
+            <div className="space-y-0.5">{classicalMods.map(renderModuleNav)}</div>
+          </div>
+
+          <div>
+            <div className="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              Phần II · Học Sâu (DL)
+            </div>
+            <div className="space-y-0.5">{dlMods.map(renderModuleNav)}</div>
+          </div>
         </nav>
 
         {/* Backup / Restore footer */}
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div className="p-3 border-t border-line space-y-2 bg-canvas/40">
           {importMsg && (
-            <div className="text-xs text-center text-emerald-600 dark:text-emerald-400 font-medium">
-              {importMsg}
-            </div>
+            <div className="text-xs text-center text-sage font-medium">{importMsg}</div>
           )}
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={handleExport}
-              className="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="btn-soft px-2.5 py-1.5 text-xs"
               title="Xuất tiến độ học tập ra file JSON"
             >
               <Download className="w-3.5 h-3.5" />
@@ -348,7 +416,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </button>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="btn-soft px-2.5 py-1.5 text-xs"
               title="Nhập lại tiến độ từ file JSON"
             >
               <Upload className="w-3.5 h-3.5" />
@@ -367,88 +435,98 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
 
       {/* Main Content Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top bar */}
-        <header className="no-print sticky top-0 z-30 h-14 bg-white/85 dark:bg-slate-900/85 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        {/* Minimalist Top Bar */}
+        <header className="no-print sticky top-0 z-30 h-14 bg-canvas/85 backdrop-blur-md border-b border-line px-4 sm:px-6 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="lg:hidden p-2 rounded-xl text-ink-secondary hover:bg-subtle"
               aria-label="Mở menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-sm text-slate-500 dark:text-slate-400 transition-colors w-56 sm:w-80"
+              className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-surface border border-line hover:border-line-strong text-sm text-ink-muted hover:text-ink-secondary transition-colors w-52 sm:w-80 shadow-card"
             >
-              <Search className="w-4 h-4" />
-              <span className="truncate flex-1 text-left">Tìm khái niệm, công thức, bài tập...</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
-                Ctrl+K
+              <Search className="w-4 h-4 flex-shrink-0" />
+              <span className="truncate flex-1 text-left text-[13px]">
+                Tìm khái niệm, công thức, dạng bài...
+              </span>
+              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded-md bg-subtle text-ink-muted border border-line">
+                Ctrl K
               </kbd>
             </button>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
-              to="/generator"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
+              to="/final-exam"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-accent-soft text-accent-text border border-accent-border/80 hover:bg-accent hover:text-white transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              Luyện đề nhanh
+              <FileCheck2 className="w-3.5 h-3.5" />
+              Ôn cuối kỳ (9 dạng)
             </Link>
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-line hover:border-line-strong text-xs font-medium text-ink-secondary hover:text-ink transition-colors"
               aria-label="Chuyển giao diện Sáng / Tối"
-              title="Chuyển giao diện Sáng / Tối"
+              title="Chuyển giao diện Sáng dịu / Tối dịu"
             >
               {state.theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
+                <>
+                  <Sun className="w-3.5 h-3.5 text-sand" />
+                  <span className="hidden sm:inline">Sáng dịu</span>
+                </>
               ) : (
-                <Moon className="w-4 h-4 text-slate-700" />
+                <>
+                  <Moon className="w-3.5 h-3.5 text-ink-secondary" />
+                  <span className="hidden sm:inline">Tối dịu</span>
+                </>
               )}
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">{children}</main>
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8 max-w-6xl w-full mx-auto">
+          {children}
+        </main>
       </div>
 
       {/* Global Search Modal */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-20 px-4 no-print"
+          className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-sm flex items-start justify-center pt-20 px-4 no-print"
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl rounded-2xl bg-surface border border-line-strong shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
-              <Search className="w-5 h-5 text-slate-400" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-line">
+              <Search className="w-4 h-4 text-ink-muted" />
               <input
                 autoFocus
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Gõ từ khóa (vd: Entropy, AdaBoost, Bayes, KKT, Dropout, LSTM, Backprop...)"
-                className="flex-1 bg-transparent outline-none text-sm text-slate-900 dark:text-white"
+                placeholder="Gõ từ khóa (vd: SVM, MAP, AdaBoost, Bayes, LDA, PCA, MaxEnt, CRF...)"
+                className="flex-1 bg-transparent outline-none text-sm text-ink placeholder:text-ink-muted"
               />
               <button
                 onClick={() => setSearchOpen(false)}
-                className="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-500"
+                className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-subtle text-ink-muted border border-line hover:text-ink"
               >
                 ESC
               </button>
             </div>
             <div className="max-h-96 overflow-y-auto p-2">
               {!searchQuery.trim() ? (
-                <div className="p-6 text-center text-sm text-slate-500">
-                  Nhập thuật ngữ tiếng Anh, khái niệm tiếng Việt hoặc tên thuật toán để tìm nhanh trên toàn bộ 13 Module và 50+ Flashcards.
+                <div className="p-8 text-center text-sm text-ink-muted">
+                  Nhập thuật ngữ tiếng Anh, khái niệm tiếng Việt hoặc tên dạng bài để tìm nhanh trên toàn bộ {modules.length} Module, 9 chuyên đề cuối kỳ và {flashcards.length} Flashcards.
                 </div>
               ) : searchResults.length === 0 ? (
-                <div className="p-6 text-center text-sm text-slate-500">
+                <div className="p-8 text-center text-sm text-ink-muted">
                   Không tìm thấy kết quả phù hợp cho "{searchQuery}".
                 </div>
               ) : (
@@ -461,17 +539,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                         setSearchQuery('');
                         navigate(res.to);
                       }}
-                      className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-950/40 flex items-center justify-between gap-3 transition-colors"
+                      className="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-subtle flex items-center justify-between gap-3 transition-colors"
                     >
                       <div className="min-w-0">
-                        <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
-                          {res.title}
-                        </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                          {res.subtitle}
-                        </div>
+                        <div className="font-semibold text-sm text-ink truncate">{res.title}</div>
+                        <div className="text-xs text-ink-muted truncate mt-0.5">{res.subtitle}</div>
                       </div>
-                      <span className="flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">
+                      <span className="flex-shrink-0 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-accent-soft text-accent-text border border-accent-border/60">
                         {res.type}
                       </span>
                     </button>

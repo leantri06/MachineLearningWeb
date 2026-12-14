@@ -2,7 +2,7 @@ import { CourseModule } from '../../types/course';
 
 export const module07: CourseModule = {
   id: 'm07',
-  number: 7,
+  number: 8,
   part: 'classical',
   title: 'Máy Vector Hỗ Trợ (Support Vector Machines - SVM)',
   englishTitle: 'Support Vector Machines',
@@ -12,7 +12,13 @@ export const module07: CourseModule = {
   prerequisites: ['m00', 'm01'],
   pdfResources: [
     {
-      title: 'Slide: Chapter 6 - Support Vector Machine',
+      title: 'Slide 2026: Support Vector Machines (SVM)',
+      filename: 'SVM.pdf',
+      type: 'slide',
+      pageCount: 39,
+    },
+    {
+      title: 'Slide gốc: Chapter 6 - Support Vector Machine',
       filename: 'Chapter 6 - SVM.pdf',
       type: 'slide',
       pageCount: 44,
@@ -35,7 +41,7 @@ export const module07: CourseModule = {
         'Support Vectors',
         'Canonical Hyperplane',
       ],
-      slidePages: '3–15',
+      slidePages: 'SVM.pdf p.3–13 & Chapter 6 p.3–15',
       whyItMatters: String.raw`Với hai lớp dữ liệu tách biệt tuyến tính, có **vô số** đường thẳng (hay siêu phẳng) phân tách đúng 100% tập huấn luyện. Nhưng đường nào tổng quát hóa tốt nhất trên dữ liệu kiểm thử mới? Đường đi sát rạt một lớp sẽ rất dễ phân loại sai chỉ vì một nhiễu nhỏ. **SVM** giải quyết triệt để bài toán chọn siêu phẳng tối ưu bằng cách tìm ranh giới có **lề (margin)** — khoảng trống an toàn hai bên — rộng nhất có thể.`,
       intuition: String.raw`Hãy tưởng tượng bạn cần sơn vạch kẻ phân làn đường giữa hai hàng xe đang đỗ hai bên lề (lớp $+1$ và lớp $-1$). Bạn sẽ không sơn vạch dính sát bánh xe bên trái hay bên phải, mà đặt **con đường rộng nhất có thể** lọt thỏm giữa hai hàng xe và sơn vạch kẻ ở đúng chính giữa! Những chiếc xe đỗ nhô ra sát mép đường nhất chính là các **Support Vectors** — chỉ cần chúng giữ nguyên vị trí, các chiếc xe đỗ lùi sâu vào vỉa hè không ảnh hưởng gì tới vị trí vạch kẻ giữa.`,
       mathContent: String.raw`### 1. Hình học giải tích của Siêu phẳng (Slide trang 3–13)
@@ -95,10 +101,15 @@ $$\min_{w, b} \frac{1}{2} \|w\|_2^2 \qquad \text{với ràng buộc } t_n (w^T x
         'Complementary Slackness',
         'Sparsity',
       ],
-      slidePages: '16–30',
+      slidePages: 'SVM.pdf p.14–28 & Chapter 6 p.16–30',
       whyItMatters: String.raw`Tại sao không giải trực tiếp bài toán Primal theo $(w, b)$ mà phải chuyển sang **bài toán Đối ngẫu (Dual)** theo biến $a = (a_1, \dots, a_N)$? Có 2 lý do sống còn: (1) Bài toán Dual chỉ phụ thuộc vào **tích vô hướng** $x_n^T x_m$, mở đường cho **Kernel Trick** biến SVM thành bộ phân lớp phi tuyến trong không gian vô hạn chiều; (2) Điều kiện KKT tạo ra **tính thưa (sparsity)** — phần lớn $a_n = 0$, mô hình chỉ lưu mỗi Support Vectors!`,
       intuition: String.raw`Hãy hình dung mỗi điểm dữ liệu $x_n$ có một "lực đẩy" $a_n \ge 0$ tác động lên bức tường phân cách. Những điểm nằm tít ở xa vùng biên không cần phải đẩy tường ($a_n = 0$); chỉ những điểm nằm sát mép biên (Support Vectors) mới gồng lực $a_n > 0$ giữ cho bức tường đứng cân bằng ($\sum a_n t_n = 0$). Bức tường cuối cùng chính là tổng hợp cân bằng lực của riêng các Support Vectors!`,
-      mathContent: String.raw`### 1. Từ Hàm Lagrange tới Bài toán Đối ngẫu (Slide trang 23–28)
+      mathContent: String.raw`### 0. Ví dụ khởi động Nhân tử Lagrange (SVM.pdf p.17–18)
+
+Trước khi giải SVM, xét bài toán tối ưu có ràng buộc đẳng thức: cực đại hóa $f(u, v) = 1 - u^2 - v^2$ với ràng buộc $g(u, v) = u + v - 1 = 0$.
+Lập hàm Lagrange $L(u, v, \lambda) = (1 - u^2 - v^2) + \lambda(u + v - 1)$, giải $\frac{\partial L}{\partial u} = -2u + \lambda = 0$, $\frac{\partial L}{\partial v} = -2v + \lambda = 0$, $u+v-1=0 \implies u = v = \frac{1}{2}$. Khi chuyển sang ràng buộc bất đẳng thức $g(x) \ge 0$, điều kiện KKT bổ sung $\lambda \ge 0$ và $\lambda g(x) = 0$.
+
+### 1. Từ Hàm Lagrange tới Bài toán Đối ngẫu (Slide trang 23–28)
 
 Với mỗi ràng buộc bất đẳng thức $t_n(w^T x_n + b) - 1 \ge 0$, ta gán một nhân tử Lagrange $a_n \ge 0$ và lập hàm Lagrange:
 $$L(w, b, a) = \frac{1}{2}\|w\|_2^2 - \sum_{n=1}^{N} a_n \big( t_n (w^T x_n + b) - 1 \big)$$
@@ -174,7 +185,7 @@ $$y(x) = \sum_{n \in \mathcal{S}} a_n t_n (x_n^T x) + b, \qquad \hat{t} = \text{
         'Polynomial Kernel',
         'Gaussian RBF Kernel',
       ],
-      slidePages: '31–39',
+      slidePages: 'SVM.pdf p.29–35 & Chapter 6 p.31–39',
       whyItMatters: String.raw`Trong thực tế, rất nhiều tập dữ liệu **không thể tách bằng một đường thẳng** trong không gian gốc (kinh điển nhất là bài toán **XOR** hoặc hai vòng tròn đồng tâm). Nếu nâng dữ liệu lên không gian chiều cao hơn qua ánh xạ $\Phi(x)$, chúng lại trở nên tách biệt tuyến tính! Nhưng tính tường minh $\Phi(x)$ trong không gian hàng triệu hoặc vô hạn chiều là bất khả thi — **Kernel Trick** giải quyết bằng cách tính tích vô hướng $\Phi(x_n)^T \Phi(x_m)$ trực tiếp qua một hàm $K(x_n, x_m)$ siêu nhanh ở không gian gốc.`,
       intuition: String.raw`Hãy tưởng tượng các quân cờ đỏ nằm tụm ở giữa bàn và quân cờ xanh xếp thành vòng tròn bao quanh bên ngoài: trên mặt bàn phẳng 2D, bạn không thể kẻ một đường thẳng nào tách được hai màu. Nhưng nếu bạn gõ nhẹ dưới mặt bàn để hất các quân cờ bay lên không trung 3D theo quy tắc "càng xa tâm càng bay cao" ($z = x_1^2 + x_2^2$), thì lúc này quân đỏ ở dưới thấp, quân xanh bay lên cao — chỉ cần một tờ giấy phẳng cắt ngang là tách đôi hoàn hảo!`,
       mathContent: String.raw`### 1. Ý tưởng Ánh xạ Đặc trưng $\Phi(x)$ (Slide trang 32–35)
@@ -240,7 +251,7 @@ $$\Phi(x) = \big(1,\; \sqrt{2}x_1,\; \sqrt{2}x_2,\; \sqrt{2}x_1 x_2,\; x_1^2,\; 
         'Box Constraint',
         'Margin Violation',
       ],
-      slidePages: '40–44',
+      slidePages: 'SVM.pdf p.36–38 & Chapter 6 p.40–44',
       whyItMatters: String.raw`Dữ liệu thực tế luôn chứa nhiễu (outliers) hoặc hai lớp bị chồng lấn nhẹ, kể cả sau khi ánh xạ Kernel $\Phi(x)$. Hard-Margin SVM lúc đó sẽ **vô nghiệm** (hoặc bị một điểm nhiễu đơn lẻ kéo lệch hoàn toàn siêu phẳng). **Soft-Margin SVM** cho phép một số điểm được lấn vào vùng lề hoặc thậm chí bị phân lớp sai, đổi lại thu được ranh giới tổng quát hóa tốt và bền vững trước nhiễu.`,
       intuition: String.raw`Nếu Hard-Margin là một ông thầy khó tính bắt 100% học sinh không được chạm vạch, chỉ cần 1 em đứng sai chỗ là không có đáp án; thì **Soft-Margin** cho phép học sinh vi phạm vạch nhưng mỗi em vi phạm một đoạn $\xi_n$ sẽ bị phạt tiền $C \cdot \xi_n$. Tham số $C$ giống như **mức độ nghiêm khắc**: $C$ rất lớn -> phạt nặng nên cố giữ sạch mọi điểm (lề hẹp, dễ overfit); $C$ nhỏ -> phạt nhẹ nên chấp nhận bỏ qua vài điểm nhiễu để có con đường lề rộng thênh thang.`,
       mathContent: String.raw`### 1. Biến bù (Slack Variable $\xi_n$) và Ý nghĩa Hình học (Slide trang 41–43)

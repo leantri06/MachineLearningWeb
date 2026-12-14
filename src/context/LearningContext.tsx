@@ -14,7 +14,7 @@ export interface LearningState {
 const STORAGE_KEY = 'hcmut_ml_zero_to_hero_v1';
 
 const defaultState: LearningState = {
-  theme: 'dark',
+  theme: 'light',
   completedSections: {},
   solvedSubQuestions: {},
   moduleNotes: {},

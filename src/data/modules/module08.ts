@@ -2,17 +2,29 @@ import { CourseModule } from '../../types/course';
 
 export const module08: CourseModule = {
   id: 'm08',
-  number: 8,
+  number: 9,
   part: 'classical',
   title: 'Mô Hình Đồ Thị & Mô Hình Phân Biệt (BN, HMM, MaxEnt, CRF)',
   englishTitle: 'Graphical Models, HMM & Discriminative Models (MaxEnt, CRF)',
   subtitle:
-    'Mạng Bayes & Naive Bayes sinh dữ liệu, Mô hình Markov Ẩn (Forward, Viterbi, Baum-Welch), và cầu nối đối xứng sang mô hình phân biệt (Logistic Regression / MaxEnt & Linear-Chain CRF).',
-  estimatedMinutes: 120,
-  prerequisites: ['m00', 'm03'],
+    'Mạng Bayes, suy luận & đại số nhân tử (Factor Product, Variable Elimination), Mô hình Markov Ẩn (Forward, Viterbi, Backward & Baum–Welch), và cầu nối đối xứng sang mô hình phân biệt (MaxEnt & Linear-Chain CRF).',
+  estimatedMinutes: 135,
+  prerequisites: ['m00', 'm13', 'm04'],
   pdfResources: [
     {
-      title: 'Slide: Chapter 5 - Graphical Models',
+      title: 'Slide 2026: Bayesian Network Introduction',
+      filename: 'BayesNetIntroduction.pdf',
+      type: 'slide',
+      pageCount: 37,
+    },
+    {
+      title: 'Slide 2026: Hidden Markov Models (HMM)',
+      filename: 'HMM.pdf',
+      type: 'slide',
+      pageCount: 32,
+    },
+    {
+      title: 'Slide gốc: Chapter 5 - Graphical Models',
       filename: 'Chapter 5 - Graphical Models.pdf',
       type: 'slide',
       pageCount: 65,
@@ -36,7 +48,7 @@ export const module08: CourseModule = {
         'Generative Model',
         'Discriminative Model',
       ],
-      slidePages: '3–17',
+      slidePages: 'BayesNetIntroduction.pdf p.3–19 & Chapter 5 p.3–17',
       whyItMatters: String.raw`Nếu có $n$ biến nhị phân, bảng phân phối đồng thời đầy đủ $p(x_1, \dots, x_n)$ cần tới $2^n - 1$ tham số — bùng nổ theo hàm mũ khi $n$ lớn! **Mô hình đồ thị xác suất (Graphical Models)** mã hóa các **tính độc lập có điều kiện** bằng đồ thị, giúp phân rã phân phối đồng thời thành tích các thừa số cục bộ nhỏ gọn, dễ học và dễ suy diễn.`,
       intuition: String.raw`Hãy hình dung một cây phả hệ nhân quả: điểm thi của bạn ($D$) phụ thuộc trực tiếp vào mức độ ôn tập ($C$), còn việc bạn ôn tập ($C$) lại phụ thuộc vào độ khó đề ($A$) và sức khỏe ($B$). Một khi đã biết chắc mức độ ôn tập $C$, thì độ khó đề $A$ hay bạn bè rủ đi chơi ($E$) không còn cung cấp thêm thông tin trực tiếp nào về điểm $D$ nữa — đó chính là **độc lập có điều kiện**. Mô hình **Sinh (Generative)** như Naive Bayes hay Mạng Bayes học toàn bộ cơ chế sinh ra cả nguyên nhân lẫn biểu hiện $p(C, A)$, từ đó vừa phân lớp được vừa tạo được mẫu dữ liệu giả lập mới.`,
       mathContent: String.raw`### 1. Mạng Bayes & Phép phân rã Phân phối đồng thời (Slide trang 3–7)
@@ -93,6 +105,65 @@ $$c_{\text{NB}} = \arg\max_{c \in \mathcal{C}} \; p(c) \prod_{i=1}^{n} p(a_i \mi
       ],
     },
     {
+      id: 'sec-bn-inference-factors',
+      title: 'Phần A2: Suy luận trên Mạng Bayes & Đại số Nhân tử (Factors & Variable Elimination)',
+      englishTerms: [
+        'Local Markov Semantics',
+        'Causal / Diagnostic / Intercausal Reasoning',
+        'Explaining Away',
+        'Factor Product & Reduction',
+        'Variable Elimination',
+      ],
+      slidePages: 'BayesNetIntroduction.pdf p.11–37',
+      whyItMatters: String.raw`Mạng Bayes không chỉ giúp lưu phân phối gọn gàng (ví dụ Student BN 5 biến $D, I, G, S, L$ chỉ tốn $1+1+8+2+3 = \mathbf{15}$ tham số thay vì $2\times 2\times 3\times 2\times 2 - 1 = \mathbf{47}$ tham số của bảng đồng thời!), mà còn là công cụ suy luận xác suất $P(Y \mid E=e)$ hiệu quả nhờ **đại số nhân tử (Factors)** và **khử biến (Variable Elimination)**.`,
+      intuition: String.raw`Hãy hình dung một câu chuyện sinh viên: Độ khó môn học ($D$) và Trí thông minh ($I$) cùng ảnh hưởng tới Điểm số ($G$). Nếu bạn thấy sinh viên bị điểm C ($G=C$), ban đầu bạn đoán có thể bạn ấy chưa thông minh lắm (suy luận chẩn đoán). Nhưng ngay khi bạn biết thêm môn đó **cực kỳ khó** ($D=\text{hard}$), lời giải thích "do đề khó" đã giải tỏa cho trí thông minh của sinh viên — xác suất $I=\text{high}$ lập tức tăng trở lại! Hiện tượng hai nguyên nhân độc lập cạnh tranh giải thích một kết quả chung khi kết quả đã quan sát được gọi là **Explaining Away (Suy luận liên nhân quả)**.`,
+      mathContent: String.raw`### 1. Ngữ nghĩa Độc lập Cục bộ & Bốn Kiểu Suy luận (BayesNetIntroduction.pdf p.11–26)
+
+Trong Mạng Bayes $G$, mọi biến $X_i$ đều độc lập có điều kiện với mọi nút không phải hậu duệ của nó khi biết tập nút cha $\text{Pa}(X_i)$:
+$$X_i \perp \text{NonDescendants}(X_i) \mid \text{Pa}(X_i) \iff P(X_1, \dots, X_n) = \prod_{i=1}^n P(X_i \mid \text{Pa}(X_i))$$
+
+**Bốn dạng suy luận phổ biến:**
+1. **Không bằng chứng (Marginal):** $P(Y)$, ví dụ $P(S), P(L)$.
+2. **Nhân quả / Dự đoán (Causal / Predictive):** Biết nguyên nhân $\to$ suy ra hệ quả, vd $\arg\max_L P(L \mid I=\text{high})$.
+3. **Chẩn đoán / Giải thích (Diagnostic / Explanatory):** Biết triệu chứng/hệ quả $\to$ truy ngược nguyên nhân, vd $P(\text{Lung Cancer}=+ \mid \text{Breath}=+, \text{Chest Pain}=+)$.
+4. **Liên nhân quả (Intercausal / Explaining Away):** Đã biết kết quả ($G=C$) và một nguyên nhân ($D=\text{hard}$) $\to$ cập nhật niềm tin về nguyên nhân còn lại $P(I \mid G=C, D=\text{hard})$.
+
+### 2. Đại số Nhân tử (Factors) & Khử biến (Variable Elimination — p.27–37)
+
+Một **Factor** $\phi(\mathbf{X})$ là ánh xạ từ các tổ hợp giá trị của tập biến phạm vi $\text{scope}[\phi] = \mathbf{X}$ vào $\mathbb{R}^+$ (chú ý: tổng các giá trị trong một Factor **không nhất thiết bằng 1**, vì nó thống nhất cả phân phối đồng thời lẫn CPD!).
+
+**Ba phép toán cơ bản trên Factor:**
+1. **Nhân Factor (Factor Product):** $\psi(X, Y, Z) = \phi_1(X, Y) \cdot \phi_2(Y, Z)$, với mỗi tổ hợp $(x_i, y_j, z_k)$ nhận giá trị $\phi_1(x_i, y_j) \times \phi_2(y_j, z_k)$. Toàn bộ phân phối đồng thời của BN là tích của tất cả các CPD factor: $P(\mathbf{X}) = \prod_{i=1}^n \phi_i(X_i \mid \text{Pa}(X_i))$.
+2. **Thu gọn theo Bằng chứng (Factor Reduction):** $\phi[C = c_1](A, B, C)$ chỉ giữ lại các dòng trong $\phi(A, B, C)$ thỏa $C = c_1$ (vẫn giữ $C$ trong phạm vi hoặc rút gọn khi tính).
+3. **Khử biến / Cộng biên (Variable Elimination / Summing-out):**
+$$\psi(X_1, \dots, X_k) = \sum_Y \phi(X_1, \dots, X_k, Y)$$
+
+**Tính chất vàng giúp tăng tốc suy luận (p.37):** Phép nhân và cộng có tính giao hoán, kết hợp và **phân phối**:
+$$\sum_X (\phi_1 \cdot \phi_2) = \phi_1 \cdot \sum_X \phi_2 \qquad (\text{nếu } X \notin \text{scope}[\phi_1])$$
+Nhờ đẩy phép tổng $\sum_X$ vào trong chỉ trên những factor thực sự chứa $X$, ta tránh phải nhân ra bảng khổng lồ toàn mạng!`,
+      formulas: [
+        {
+          label: 'Tính chất Markov Cục bộ & Tiết kiệm Tham số',
+          latex: String.raw`X_i \perp \text{NonDescendants}(X_i) \mid \text{Pa}(X_i), \qquad P(\mathbf{X}) = \prod_{i=1}^n \phi_i(X_i \mid \text{Pa}(X_i))`,
+          meaning: String.raw`Ví dụ Student BN 5 biến giảm từ $47$ tham số bảng đồng thời xuống chỉ còn $15$ tham số.`,
+        },
+        {
+          label: 'Ba phép toán Factor & Luật Phân phối',
+          latex: String.raw`\sum_X (\phi_1 \cdot \phi_2) = \phi_1 \cdot \sum_X \phi_2 \quad (X \notin \text{scope}[\phi_1])`,
+          meaning: String.raw`Cơ sở của thuật toán Variable Elimination: đẩy tổng vào sát các factor liên quan để tránh bùng nổ kích thước bảng.`,
+        },
+      ],
+      keyTakeaways: [
+        String.raw`Suy luận Intercausal (Explaining Away) xảy ra ở cấu trúc V-structure ($I \to G \leftarrow D$) khi biến chung $G$ được quan sát.`,
+        String.raw`Factor $\phi(\mathbf{X})$ là cấu trúc dữ liệu chung biểu diễn cả CPD lẫn phân phối chưa chuẩn hóa; tổng các dòng không cần bằng $1$.`,
+        String.raw`Variable Elimination thực hiện xen kẽ Factor Reduction (áp bằng chứng), Factor Product và Summing-out biến không phải biến truy vấn.`,
+      ],
+      commonPitfalls: [
+        String.raw`Quên chuẩn hóa kết quả cuối cùng $\psi(Y)$ bằng cách chia cho $\sum_y \psi(y)$ khi suy luận $P(Y \mid E=e)$ sau các bước nhân và khử biến.`,
+        String.raw`Nhân toàn bộ các factor lại thành bảng đồng thời khổng lồ rồi mới cộng biên thay vì khử từng biến trung gian sớm.`,
+      ],
+    },
+    {
       id: 'sec-hmm-architecture-forward',
       title: 'Phần B1: Mô hình Markov Ẩn (HMM) & Thuật toán Forward (Bài toán Đánh giá)',
       englishTerms: [
@@ -102,9 +173,9 @@ $$c_{\text{NB}} = \arg\max_{c \in \mathcal{C}} \; p(c) \prod_{i=1}^{n} p(a_i \mi
         'Forward Algorithm',
         'Dynamic Programming',
       ],
-      slidePages: '18–39',
+      slidePages: 'HMM.pdf p.3–18 & Chapter 5 p.18–39',
       whyItMatters: String.raw`Thế giới thực đầy rẫy **dữ liệu chuỗi** phụ thuộc thời gian: lời nói, chuỗi gen DNA, câu văn bản (gán nhãn từ loại POS, nhận dạng thực thể tên NER). Naive Bayes xem mỗi từ là độc lập nên mất ngữ cảnh chuỗi; **HMM** mở rộng động cho Mạng Bayes (và mở rộng tuần tự cho Naive Bayes) để mô hình hóa cả **chuỗi trạng thái ẩn** lẫn **chuỗi quan sát**.`,
-      intuition: String.raw`Hãy xem ví dụ kinh điển trên Slide (trang 21–26): sáng hôm thi, bạn nhìn thấy vẻ mặt của bạn mình qua các ngày: **mệt mỏi, say xỉn, lo lắng, ổn**. Bạn không trực tiếp thấy tối hôm trước cậu ấy làm gì (**xem TV, đi quán pub, đi tiệc, hay học bài**) — đó là các **trạng thái ẩn $y_t$**, còn vẻ mặt quan sát được là **$x_t$**. Muốn tính xác suất chuỗi vẻ mặt xảy ra là bao nhiêu (Bài toán 1), thay vì liệt kê hàng mũ $N^T$ kịch bản quá khứ, thuật toán **Forward** gom gọn tổng xác suất của mọi kịch bản kết thúc tại từng trạng thái vào đúng 1 con số $\alpha_t(y_t)$ rồi truyền sang ngày tiếp theo!`,
+      intuition: String.raw`Hãy xem hai ví dụ kinh điển trên Slide: (1) **Trò chơi Hộp & Bóng (HMM.pdf p.3–7):** Có 3 cái bình chứa bóng Đỏ, Xanh lá, Vàng đặt trong phòng kín; người chơi ở ngoài chỉ nhìn thấy chuỗi màu bóng rút ra ($O = \text{Red, Red, Yellow...}$) mà không thấy bình nào được chọn. (2) **Vẻ mặt bạn thân ngày thi (Chapter 5 p.21–26):** Ta thấy chuỗi vẻ mặt (*mệt mỏi, say xỉn, lo lắng, ổn*) nhưng trạng thái ẩn tối qua (*xem TV, đi pub, đi tiệc, học bài*) bị che khuất. Thuật toán **Forward** gom gọn tổng xác suất mọi kịch bản kết thúc tại trạng thái $i$ vào đúng 1 con số $\alpha_t(i)$ rồi truyền sang bước tiếp theo!`,
       mathContent: String.raw`### 1. Bộ tham số & Hai giả định độc lập của HMM (Slide trang 27–33)
 
 Một mô hình HMM $\lambda = (\pi, A, B)$ gồm:
@@ -182,7 +253,7 @@ $$\begin{aligned}
         'Baum-Welch / Viterbi Training',
         'BIO Notation',
       ],
-      slidePages: '40–65',
+      slidePages: 'HMM.pdf p.19–32 & Chapter 5 p.40–65',
       whyItMatters: String.raw`Biết xác suất một câu văn bản xảy ra chưa đủ — ta cần tìm ra **chuỗi nhãn tối ưu nhất** gán cho từng từ trong câu (Bài toán 2: Decoding), và trước đó phải biết cách **học bộ tham số $(\pi, A, B)$** từ dữ liệu có nhãn hoặc không nhãn (Bài toán 3: Learning). Đây là cốt lõi của hệ thống gán nhãn thực thể tên (NER) và từ loại (POS tagging).`,
       intuition: String.raw`Nếu Forward giống như cộng tất cả lưu lượng nước chảy từ nhiều con suối đổ về hồ $y_t$, thì **Viterbi** giống như tìm **tuyến đường ngắn/mạnh nhất duy nhất** đi từ đầu đến $y_t$: tại mỗi ngã rẽ, ta chỉ giữ lại nhánh cha tốt nhất và cắm một mũi tên chỉ ngược (**backpointer**) để cuối hành trình lần ngược về điểm xuất phát!`,
       mathContent: String.raw`### 1. Bài toán 2 (Decoding): Thuật toán Viterbi (Slide trang 40–47)
@@ -220,7 +291,14 @@ $$y_T^* = \arg\max_{y_T} v_T(y_T), \qquad y_t^* = \psi_{t+1}(y_{t+1}^*) \quad (t
   - $\hat{B}_i(x_j) = p(x_j \mid y_i) = \dfrac{\text{số lần trạng thái } y_i \text{ phát ra } x_j}{\text{tổng số lần xuất hiện trạng thái } y_i}$
 - **Huấn luyện không giám sát (Unsupervised Learning, Slide p.54–59):** Khi chỉ có chuỗi quan sát $X$ (không có nhãn $Y$), ta lặp luân phiên kiểu **EM**:
   - *Viterbi Training (Hard-EM — như trên Slide p.56–59):* Khởi tạo $(\pi, A, B)$ $\to$ dùng **Viterbi** gán chuỗi nhãn tốt nhất $Y^*$ cho từng $X$ $\to$ cập nhật lại $(\pi, A, B)$ bằng đếm tần suất như học có giám sát $\to$ lặp đến hội tụ.
-  - *Baum-Welch (Soft-EM):* Dùng thuật toán **Forward-Backward** ($\alpha_t, \beta_t$) để tính *kỳ vọng mềm* số lần chuyển trạng thái và phát xạ tại mọi bước, cho nghiệm cực đại hóa $P(X \mid \lambda)$ mượt và chuẩn xác hơn.
+  - *Baum-Welch (Soft-EM, HMM.pdf p.26–32):* Không gán cứng 1 đường đi như Viterbi Training mà dùng thuật toán **Forward–Backward** ($\alpha_t(i), \beta_t(i)$) để tính xác suất hậu nghiệm mềm:
+    - **Thuật toán Backward ($\beta_t(i)$):** Khởi tạo $\beta_T(i) = 1 \; (\forall i = 1\dots N)$; truy hồi lùi từ $t = T-1$ về $1$:
+$$\beta_t(i) = \sum_{k=1}^N a_{ik}\, b_k(O_{t+1})\, \beta_{t+1}(k)$$
+    - **Xác suất ở trạng thái $s_i$ tại bước $t$ ($\gamma_t$) & xác suất chuyển tiếp $s_i \to s_j$ ($\xi_t$):**
+$$\gamma_t(i) = P(q_t = s_i \mid O, \lambda) = \frac{\alpha_t(i)\beta_t(i)}{\sum_{j=1}^N \alpha_t(j)\beta_t(j)} = \sum_{j=1}^N \xi_t(i, j)$$
+$$\xi_t(i, j) = P(q_t = s_i, q_{t+1} = s_j \mid O, \lambda) = \frac{\alpha_t(i)\, a_{ij}\, b_j(O_{t+1})\, \beta_{t+1}(j)}{P(O \mid \lambda)}$$
+    - **Bước M (Cập nhật $\pi, A, B$):**
+$$\hat{\pi}_i = \gamma_1(i), \qquad \hat{a}_{ij} = \frac{\sum_{t=1}^{T-1}\xi_t(i, j)}{\sum_{t=1}^{T-1}\gamma_t(i)}, \qquad \hat{b}_j(k) = \frac{\sum_{t=1, O_t = v_k}^{T}\gamma_t(j)}{\sum_{t=1}^{T}\gamma_t(j)}$$
 - **Ứng dụng Nhận dạng thực thể tên (NER) & Ký hiệu BIO (Slide p.60–64):**
   - Câu đơn giản: *"Facebook/ORG CEO/NIL Zuckerberg/PER visited/NIL Vietnam/LOC"*.
   - Với thực thể đa từ như *"... John von Neumann is ..."*, dùng **BIO notation**: **B-PER** (*John*), **I-PER** (*von*, *Neumann*), **O** (*is*), giúp HMM học được cấu trúc bắt đầu (**B**) và phần bên trong (**I**) của một cụm danh từ riêng.`,
@@ -234,6 +312,11 @@ $$y_T^* = \arg\max_{y_T} v_T(y_T), \qquad y_t^* = \psi_{t+1}(y_{t+1}^*) \quad (t
           label: 'Ước lượng Tham số HMM có giám sát (MLE)',
           latex: String.raw`p(y_j \mid y_i) = \frac{\text{count}(y_i \to y_j)}{\sum_{y} \text{count}(y_i \to y)}, \qquad p(x_k \mid y_i) = \frac{\text{count}(y_i, x_k)}{\sum_{x} \text{count}(y_i, x)}`,
           meaning: String.raw`Đếm trực tiếp tần suất chuyển tiếp và phát xạ từ tập chuỗi đã gán nhãn.`,
+        },
+        {
+          label: 'Backward & Baum–Welch (EM) trong HMM',
+          latex: String.raw`\beta_t(i) = \sum_{k=1}^N a_{ik}b_k(O_{t+1})\beta_{t+1}(k), \quad \gamma_t(i) = \frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}, \quad \hat{a}_{ij} = \frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)}`,
+          meaning: String.raw`E-step tính kỳ vọng mềm $\gamma_t, \xi_t$ từ Forward–Backward; M-step cập nhật lại $\pi, A, B$.`,
         },
       ],
       keyTakeaways: [
@@ -828,6 +911,112 @@ Vậy $v_3^* = \max(0.00588, 0.01512) = \mathbf{0.01512}$ (đạt được tại
 3. Tại $t = 1$: $y_1^* = \psi_2(H) = \mathbf{H}$.
 
 Vậy chuỗi trạng thái tối ưu là **$Y^* = (\text{H}, \text{H}, \text{F})$** (tức **H-H-F**), với xác suất đồng thời $p(H, H, F, O) = 0.01512$.`,
+        },
+      ],
+    },
+    {
+      id: 'hw8-q9',
+      title: 'Bài tập 9 (Bổ sung theo BayesNetIntroduction.pdf): Đại Số Nhân Tử & Variable Elimination',
+      isSupplemental: true,
+      statement: String.raw`Xét Mạng Bayes chuỗi $I \to S \to J$ (Trí thông minh $\to$ Điểm GPA $\to$ Việc làm) lấy nguyên bản từ slide **BayesNetIntroduction.pdf** trang 5:
+- $P(I=\text{Low}) = 0.6,\quad P(I=\text{High}) = 0.4$
+- $P(S=\text{Low} \mid I=\text{Low}) = 0.99,\quad P(S=\text{High} \mid I=\text{Low}) = 0.01$
+- $P(S=\text{Low} \mid I=\text{High}) = 0.3,\quad P(S=\text{High} \mid I=\text{High}) = 0.7$
+- $P(J=- \mid S=\text{Low}) = 0.7,\quad P(J=+ \mid S=\text{Low}) = 0.3$
+- $P(J=- \mid S=\text{High}) = 0.4,\quad P(J=+ \mid S=\text{High}) = 0.6$
+
+Biết ứng viên có việc làm tốt ($J = +$), hãy dùng **Factor Product, Factor Reduction & Variable Elimination** để suy luận xác suất ứng viên thông minh cao $P(I = \text{High} \mid J = +)$.`,
+      subQuestions: [
+        {
+          id: 'hw8-q9-a',
+          label: 'a)',
+          prompt: String.raw`Nhân hai nhân tử $\phi_{12}(I, S) = \phi_1(I)\cdot \phi_2(S \mid I)$. Tính giá trị $\phi_{12}(I = \text{High}, S = \text{High})$:`,
+          checkType: 'number',
+          expectedValue: 0.28,
+          tolerance: 0.002,
+          unitOrFormatHint: 'Số thập phân (vd: 0.28)',
+          formulaHint: String.raw`$\phi_{12}(\text{High}, \text{High}) = P(I=\text{High}) \times P(S=\text{High} \mid I=\text{High})$.`,
+          stepByStepSolution: String.raw`Bảng tích $\phi_{12}(I, S) = \phi_1(I)\cdot\phi_2(S \mid I)$ gồm 4 dòng:
+- $(\text{Low}, \text{Low}) \to 0.6 \times 0.99 = 0.594$
+- $(\text{Low}, \text{High}) \to 0.6 \times 0.01 = 0.006$
+- $(\text{High}, \text{Low}) \to 0.4 \times 0.3 = 0.120$
+- $(\text{High}, \text{High}) \to 0.4 \times 0.7 = \mathbf{0.280}$`,
+        },
+        {
+          id: 'hw8-q9-b',
+          label: 'b)',
+          prompt: String.raw`Thu gọn nhân tử thứ ba theo bằng chứng $\phi_3[J = +](S)$, nhân với $\phi_{12}(I, S)$ và khử biến $S$ để thu được $\psi(I) = \sum_S \phi_{12}(I, S)\cdot \phi_3[J=+](S)$. Tính $\psi(I = \text{High})$:`,
+          checkType: 'number',
+          expectedValue: 0.204,
+          tolerance: 0.002,
+          unitOrFormatHint: 'Số thập phân (vd: 0.204)',
+          formulaHint: String.raw`$\phi_3[J=+](S=\text{Low}) = 0.3$ và $\phi_3[J=+](S=\text{High}) = 0.6$.`,
+          stepByStepSolution: String.raw`Nhân với $\phi_3[J=+](S)$ rồi cộng biên theo $S \in \{\text{Low}, \text{High}\}$:
+- $\psi(\text{High}) = \phi_{12}(\text{High}, \text{Low})\cdot 0.3 + \phi_{12}(\text{High}, \text{High})\cdot 0.6 = 0.120 \times 0.3 + 0.280 \times 0.6 = 0.036 + 0.168 = \mathbf{0.204}$
+- (Tương tự $\psi(\text{Low}) = 0.594 \times 0.3 + 0.006 \times 0.6 = 0.1782 + 0.0036 = 0.1818$.)`,
+        },
+        {
+          id: 'hw8-q9-c',
+          label: 'c)',
+          prompt: String.raw`Chuẩn hóa $\psi(I)$ để tính xác suất hậu nghiệm chẩn đoán $P(I = \text{High} \mid J = +)$ (làm tròn 4 chữ số thập phân):`,
+          checkType: 'number',
+          expectedValue: 0.5288,
+          tolerance: 0.002,
+          unitOrFormatHint: 'Số thập phân 4 chữ số (vd: 0.5288)',
+          formulaHint: String.raw`$P(I=\text{High} \mid J=+) = \frac{\psi(\text{High})}{\psi(\text{Low}) + \psi(\text{High})}$.`,
+          stepByStepSolution: String.raw`Tổng bằng chứng $P(J = +) = \psi(\text{Low}) + \psi(\text{High}) = 0.1818 + 0.2040 = 0.3858$.
+$$P(I = \text{High} \mid J = +) = \frac{0.204}{0.3858} \approx \mathbf{0.5288}$$
+*(Nhận xét: Trước khi thấy $J=+$, $P(I=\text{High}) = 0.40$; sau khi thấy có việc làm tốt, niềm tin tăng lên $52.88\%$!)*`,
+        },
+      ],
+    },
+    {
+      id: 'hw8-q10',
+      title: 'Bài tập 10 (Bổ sung theo HMM.pdf): Thuật toán Backward (βₜ) & Bước E của Baum–Welch',
+      isSupplemental: true,
+      statement: String.raw`Xét mô hình HMM 2 trạng thái $\{s_1, s_2\}$ và 2 ký hiệu quan sát $\{R, Y\}$:
+- Khởi đầu: $\pi = [0.6,\; 0.4]$
+- Chuyển trạng thái: $A = \begin{bmatrix} 0.7 & 0.3 \\ 0.4 & 0.6 \end{bmatrix}$
+- Phát xạ (cột $R, Y$): $B = \begin{bmatrix} 0.5 & 0.5 \\ 0.2 & 0.8 \end{bmatrix}$
+
+Cho chuỗi quan sát độ dài $T = 2$: $O = (O_1 = R,\; O_2 = Y)$. Thực hiện thuật toán Forward cho biết $\alpha_1 = [0.30,\; 0.08]$, $\alpha_2 = [0.121,\; 0.1104]$, và $P(O \mid \lambda) = 0.121 + 0.1104 = 0.2314$.`,
+      subQuestions: [
+        {
+          id: 'hw8-q10-a',
+          label: 'a)',
+          prompt: String.raw`Khởi tạo $\beta_2(1) = \beta_2(2) = 1$. Dùng thuật toán Backward tính $\beta_1(1)$:`,
+          checkType: 'number',
+          expectedValue: 0.59,
+          tolerance: 0.002,
+          unitOrFormatHint: 'Số thập phân (vd: 0.59)',
+          formulaHint: String.raw`$\beta_1(1) = a_{11} b_1(O_2)\beta_2(1) + a_{12} b_2(O_2)\beta_2(2)$ với $O_2 = Y$.`,
+          stepByStepSolution: String.raw`Tại $t = 1$, $O_2 = Y$ có $b_1(Y) = 0.5$ và $b_2(Y) = 0.8$:
+$$\beta_1(1) = 0.7 \times 0.5 \times 1 + 0.3 \times 0.8 \times 1 = 0.35 + 0.24 = \mathbf{0.59}$$
+(Tương tự $\beta_1(2) = 0.4 \times 0.5 \times 1 + 0.6 \times 0.8 \times 1 = 0.68$. Kiểm tra chéo: $\alpha_1(1)\beta_1(1) + \alpha_1(2)\beta_1(2) = 0.30(0.59) + 0.08(0.68) = 0.177 + 0.0544 = 0.2314 = P(O|\lambda)$!)`,
+        },
+        {
+          id: 'hw8-q10-b',
+          label: 'b)',
+          prompt: String.raw`Tính xác suất hậu nghiệm ở trạng thái $s_1$ tại bước đầu tiên $\gamma_1(1) = \hat{\pi}_1 = \frac{\alpha_1(1)\beta_1(1)}{P(O \mid \lambda)}$ (làm tròn 4 chữ số thập phân):`,
+          checkType: 'number',
+          expectedValue: 0.7649,
+          tolerance: 0.002,
+          unitOrFormatHint: 'Số thập phân 4 chữ số (vd: 0.7649)',
+          formulaHint: String.raw`Thay $\alpha_1(1) = 0.30, \beta_1(1) = 0.59, P(O\mid\lambda) = 0.2314$.`,
+          stepByStepSolution: String.raw`$$\gamma_1(1) = \frac{0.30 \times 0.59}{0.2314} = \frac{0.177}{0.2314} \approx \mathbf{0.7649}$$
+Trong bước M của Baum–Welch, giá trị khởi đầu được cập nhật thành $\hat{\pi}_1 = 0.7649$ (và $\hat{\pi}_2 = 1 - 0.7649 = 0.2351$).`,
+        },
+        {
+          id: 'hw8-q10-c',
+          label: 'c)',
+          prompt: String.raw`Tính xác suất chuyển tiếp đồng thời $\xi_1(1, 2) = P(q_1 = s_1, q_2 = s_2 \mid O, \lambda)$ (làm tròn 4 chữ số thập phân):`,
+          checkType: 'number',
+          expectedValue: 0.3111,
+          tolerance: 0.002,
+          unitOrFormatHint: 'Số thập phân 4 chữ số (vd: 0.3111)',
+          formulaHint: String.raw`$\xi_1(1, 2) = \frac{\alpha_1(1)\, a_{12}\, b_2(O_2)\, \beta_2(2)}{P(O \mid \lambda)}$.`,
+          stepByStepSolution: String.raw`Thay $\alpha_1(1) = 0.30$, $a_{12} = 0.3$, $b_2(Y) = 0.8$, $\beta_2(2) = 1$:
+$$\xi_1(1, 2) = \frac{0.30 \times 0.3 \times 0.8 \times 1}{0.2314} = \frac{0.072}{0.2314} \approx \mathbf{0.3111}$$`,
         },
       ],
     },

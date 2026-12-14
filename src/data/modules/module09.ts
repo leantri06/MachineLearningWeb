@@ -2,17 +2,23 @@ import { CourseModule } from '../../types/course';
 
 export const module09: CourseModule = {
   id: 'm09',
-  number: 9,
+  number: 10,
   part: 'deeplearning',
   title: 'Mạng Nơ-ron Sâu & Lan Truyền Ngược',
-  englishTitle: 'Deep Feedforward Networks',
+  englishTitle: 'Deep Feedforward Networks (MLP)',
   subtitle:
-    'Từ mô hình tuyến tính và bài toán XOR đến hàm mất mát MLE (MSE, BCE, Softmax-CE), các hàm kích hoạt ẩn (ReLU, Leaky/PReLU, Maxout, Tanh), Định lý Xấp xỉ Vạn năng và thuật toán Backpropagation dạng ma trận.',
-  estimatedMinutes: 130,
-  prerequisites: ['m00', 'm01'],
+    'Từ mô hình tuyến tính, kiến trúc Feature Transformer [FC+A] + Output Head (C3-MLP) và bài toán XOR đến hàm mất mát MLE, các hàm kích hoạt ẩn (ReLU, Leaky/PReLU, Maxout, SiLU/Swish, Tanh), Định lý Xấp xỉ Vạn năng và thuật toán Backpropagation dạng ma trận.',
+  estimatedMinutes: 135,
+  prerequisites: ['m00', 'm01', 'm13'],
   pdfResources: [
     {
-      title: 'Deep Feedforward Networks (Slide bài giảng)',
+      title: 'Slide 2026: Multilayer Perceptron (C3-MLP)',
+      filename: 'C3-MLP.pdf',
+      type: 'slide',
+      pageCount: 24,
+    },
+    {
+      title: 'Slide gốc: Ch03 - Deep Feedforward Networks',
       filename: 'Ch03-Deep Learning Network (1).pdf',
       type: 'slide',
       pageCount: 36,
@@ -41,7 +47,7 @@ export const module09: CourseModule = {
         'XOR Problem',
         'Feature Space Warping',
       ],
-      slidePages: '3–6 (Ch03-Deep Learning Network (1).pdf)',
+      slidePages: 'C3-MLP.pdf p.3–18 & Ch03-Deep Learning Network p.3–6',
       whyItMatters: String.raw`Mạng truyền thẳng sâu (Deep Feedforward Networks / Multilayer Perceptrons — MLP) là mô hình nền tảng của toàn bộ Học sâu. Để hiểu tại sao ta cần xếp chồng nhiều lớp phi tuyến thay vì dùng mãi Hồi quy Tuyến tính hay Logistic Regression, ta phải nhìn tận mắt điểm gãy của mô hình tuyến tính trên bài toán XOR và cách một lớp ẩn nhỏ "bẻ cong" không gian dữ liệu để bài toán trở nên tách được tuyến tính.`,
       intuition: String.raw`Hãy tưởng tượng 4 điểm của phép toán XOR trên mặt phẳng: $(0,0)$ và $(1,1)$ mang nhãn $0$ nằm ở hai góc chéo nhau; $(0,1)$ và $(1,0)$ mang nhãn $1$ nằm ở hai góc chéo còn lại. Bạn không thể vẽ **một đường thẳng duy nhất** để tách hai nhóm chéo nhau này. Nhưng nếu bạn gấp tờ giấy dọc theo đường chéo phụ (đó chính là phép biến đổi phi tuyến của lớp ẩn ReLU!), hai điểm nhãn $1$ sẽ chập vào cùng một chỗ ở tọa độ mới $(1, 0)$, tách biệt hẳn khỏi $(0,0)$ và $(2,1)$ — lúc này chỉ cần một đường thẳng ở lớp đầu ra là cắt đôi hoàn hảo!`,
       mathContent: String.raw`### 1.1 Mạng Truyền Thẳng Sâu (Deep Feedforward Networks — Slide trang 4–5)
@@ -51,6 +57,15 @@ export const module09: CourseModule = {
 - Một mạng nhiều lớp thường tổ chức thành chuỗi hợp hàm:
 
 $$f(x) = f^{(L)}\Big(\dots f^{(2)}\big(f^{(1)}(x)\big)\Big)$$
+
+### 1.1b Góc nhìn Kiến trúc Tính toán (C3-MLP.pdf p.8–17)
+
+Slide **C3-MLP.pdf** phân tách MLP cực kỳ trực quan thành **2 khối**:
+1. **Feature Transformer:** Chồng $L$ cặp tầng [Fully Connected (FC) + Activation (A)] để học biểu diễn đặc trưng phi tuyến $\mathbf{h}^{(l)} = \phi(W^{(l)}\mathbf{h}^{(l-1)} + \mathbf{b}^{(l)})$. Khi $L = 0$ (không có lớp ẩn), MLP suy biến về đúng **Linear Regression** hoặc **Logistic/Softmax Regression**!
+2. **Output Head:** Lớp tuyến tính cuối $\hat{\mathbf{y}} = W^{(L+1)}\mathbf{h}^{(L)} + \mathbf{b}^{(L+1)}$ (cho hồi quy) hoặc Softmax (cho phân lớp $K$ lớp).
+
+**Quy ước chiều Mini-batch trong PyTorch / Keras (C3-MLP.pdf p.15–17):** Với mini-batch $X \in \mathbb{R}^{B \times N}$, trọng số nn.Linear(N, M) lưu dạng $W \in \mathbb{R}^{M \times N}$ và $\mathbf{b} \in \mathbb{R}^M$ (tổng $MN + M$ tham số):
+$$Y = X W^\top + \mathbf{1}\mathbf{b}^\top \in \mathbb{R}^{B \times M}$$
 
 ### 1.2 Mô hình Tuyến tính & Công thức Nghiệm Đóng (Slide trang 6)
 
@@ -196,7 +211,7 @@ Việc chọn dạng phân bố $p_{\text{model}}(y|x)$ tự động quyết đ�
         'Maxout Units',
         'Logistic Sigmoid vs Hyperbolic Tangent (tanh)',
       ],
-      slidePages: '18–23 (Ch03-Deep Learning Network (1).pdf)',
+      slidePages: 'C3-MLP.pdf p.19–23 & Ch03-Deep Learning Network p.18–23',
       whyItMatters: String.raw`Chọn hàm kích hoạt cho các lớp ẩn là quyết định mang tính sống còn đối với tốc độ hội tụ và khả năng truyền gradient qua mạng sâu. Trước năm 2012, Sigmoid ở lớp ẩn khiến mạng sâu gần như không thể huấn luyện vì triệt tiêu gradient; sự lên ngôi của ReLU và các họ mở rộng (Leaky ReLU, PReLU, Maxout) đã mở khóa kỷ nguyên Deep Learning hiện đại.`,
       intuition: String.raw`Hãy xem nơ-ron ẩn như một "van dẫn tín hiệu gradient" lúc đi ngược:
 - **Sigmoid** giống cái van bị kẹt gần như đóng kín hai đầu: tín hiệu qua nhiều lớp bị nhân liên tiếp với tối đa $0.25$ nên tắt ngấm rất nhanh.
@@ -238,7 +253,13 @@ $$g(z)_i = \max_{j \in \mathbb{G}(i)} z_j$$
 $$g(z) = \tanh(z) = 2\sigma(2z) - 1, \qquad \tanh(z) \in (-1, 1), \quad \sigma(z) \in (0, 1)$$
 
 - **Vì sao hạn chế dùng ở lớp ẩn?** Cả hai đều bão hòa rộng khi $|z|$ lớn ($\sigma(z) \to 0$ hoặc $1$, $\tanh(z) \to \pm 1$), làm gradient triệt tiêu.
-- **Khi buộc phải dùng, $\tanh$ thường tốt hơn $\sigma$:** Tại lân cận $0$, $\tanh(0) = 0$ và $\tanh'(0) = 1$, giống hàm đồng nhất $g(z) \approx z$ hơn hẳn ($\sigma(0) = 0.5$, không cân bằng quanh 0 và đạo hàm cực đại chỉ bằng $0.25$), giúp tối ưu dễ hơn.`,
+- **Khi buộc phải dùng, $\tanh$ thường tốt hơn $\sigma$:** Tại lân cận $0$, $\tanh(0) = 0$ và $\tanh'(0) = 1$, giống hàm đồng nhất $g(z) \approx z$ hơn hẳn ($\sigma(0) = 0.5$, không cân bằng quanh 0 và đạo hàm cực đại chỉ bằng $0.25$), giúp tối ưu dễ hơn.
+
+### 3.5 Hàm kích hoạt SiLU / Swish (C3-MLP.pdf p.23)
+
+$$\operatorname{SiLU}(z) = z\,\sigma(z) = \frac{z}{1 + e^{-z}}, \qquad \frac{d}{dz}\operatorname{SiLU}(z) = \sigma(z) + z\,\sigma(z)\big(1 - \sigma(z)\big)$$
+
+- **Ưu điểm:** Trơn và khả vi mọi nơi (không gãy khúc tại $0$ như ReLU), hơi không đơn điệu ở miền âm nhỏ giúp gradient chảy mượt hơn qua các khối sâu — được dùng rộng rãi trong các kiến trúc hiện đại như EfficientNet và các biến thể Transformer/LLaMA (SwiGLU).`,
       formulas: [
         {
           label: 'Họ hàm kích hoạt ReLU tổng quát',
@@ -246,9 +267,9 @@ $$g(z) = \tanh(z) = 2\sigma(2z) - 1, \qquad \tanh(z) \in (-1, 1), \quad \sigma(z
           meaning: String.raw`$\alpha_i=0$: ReLU chuẩn; $\alpha_i=0.01$: Leaky ReLU; $\alpha_i$ học được: PReLU; $\alpha_i=-1$: $|z_i|$.`,
         },
         {
-          label: 'Maxout & Hyperbolic Tangent',
-          latex: String.raw`g_{\mathrm{maxout}}(z)_i = \max_{j \in \mathbb{G}(i)} z_j, \qquad \tanh(z) = 2\sigma(2z) - 1`,
-          meaning: String.raw`Maxout học hàm lồi $k$-đoạn tuyến tính từng phần; $\tanh$ dịch và co giãn từ Sigmoid để đạt giá trị trung tâm $0$.`,
+          label: 'Maxout & SiLU (Swish)',
+          latex: String.raw`g_{\mathrm{maxout}}(z)_i = \max_{j \in \mathbb{G}(i)} z_j, \qquad \operatorname{SiLU}(z) = z\sigma(z)`,
+          meaning: String.raw`Maxout học hàm lồi $k$-đoạn tuyến tính từng phần; SiLU trơn mượt và phổ biến trong ConvNets/Transformers hiện đại.`,
         },
       ],
       keyTakeaways: [

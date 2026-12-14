@@ -65,6 +65,20 @@ export const generatorTypes: GeneratorTypeInfo[] = [
     moduleId: 'm12',
     description: 'Tính H_out, W_out, số tham số 1 bộ lọc và tổng tham số (gồm bias).',
   },
+  {
+    id: 'linear_logistic_reg',
+    name: 'Hồi quy Ridge 1D & Bước cập nhật Logistic / IRLS',
+    shortName: 'Ridge & Logistic IRLS',
+    moduleId: 'm13',
+    description: 'Tính nghiệm đóng w_ridge, xác suất Sigmoid ŷ, gradient (ŷ-y)x và trọng số R_nn.',
+  },
+  {
+    id: 'hmm_forward_viterbi',
+    name: 'Chuỗi Quan Sát HMM: Forward & Viterbi (2 Bước)',
+    shortName: 'HMM Forward & Viterbi',
+    moduleId: 'm08',
+    description: 'Tính α₁(1), α₁(2), xác suất chuỗi quan sát P(O|λ) và xác suất đường đi Viterbi P*.',
+  },
 ];
 
 function randInt(min: number, max: number): number {
@@ -821,7 +835,178 @@ export function generateProblem(typeId: string): GeneratedProblem {
       return genMlpMomentum();
     case 'conv2d_params':
       return genConv2dParams();
+    case 'linear_logistic_reg':
+      return genLinearLogisticReg();
+    case 'hmm_forward_viterbi':
+      return genHmmForwardViterbi();
     default:
       return genConfusionMatrix();
   }
+}
+
+function genLinearLogisticReg(): GeneratedProblem {
+  const x1 = pick([1, 2]);
+  const x2 = pick([2, 3, 4]);
+  const t1 = randInt(2, 5);
+  const t2 = randInt(4, 9);
+  const lam = pick([1, 2, 3]);
+  const sumX2 = x1 * x1 + x2 * x2;
+  const sumXT = x1 * t1 + x2 * t2;
+  const wRidge = roundTo(sumXT / (lam + sumX2), 4);
+
+  const z = pick([-1, 0, 1, 2]);
+  const xSample = pick([1, 2, 3]);
+  const yLabel = pick([0, 1]);
+  const yHat = roundTo(1 / (1 + Math.exp(-z)), 4);
+  const gradW = roundTo((yHat - yLabel) * xSample, 4);
+  const rWeight = roundTo(yHat * (1 - yHat), 4);
+
+  const fields: GeneratedField[] = [
+    {
+      id: 'w_ridge',
+      label: 'Nghiệm Ridge w_ridge',
+      expectedValue: wRidge,
+      tolerance: 0.005,
+      hint: '(x₁t₁ + x₂t₂) / (λ + x₁² + x₂²)',
+    },
+    {
+      id: 'y_hat',
+      label: 'Xác suất Logistic ŷ = σ(z)',
+      expectedValue: yHat,
+      tolerance: 0.003,
+      hint: '1 / (1 + e^{-z})',
+    },
+    {
+      id: 'grad_w',
+      label: 'Gradient Δw = (ŷ - y)x',
+      expectedValue: gradW,
+      tolerance: 0.005,
+      hint: '(ŷ - y) * x',
+    },
+    {
+      id: 'r_weight',
+      label: 'Trọng số IRLS R_nn = ŷ(1 - ŷ)',
+      expectedValue: rWeight,
+      tolerance: 0.003,
+      hint: 'ŷ * (1 - ŷ)',
+    },
+  ];
+
+  const prompt = String.raw`**Phần A (Ridge Regression 1D không bias):** Cho $2$ mẫu $(x_1, t_1) = (${x1}, ${t1})$ và $(x_2, t_2) = (${x2}, ${t2})$ với hệ số phạt $\lambda = ${lam}$. Tính nghiệm đóng $w_{\text{ridge}} = (\lambda + \sum x_n^2)^{-1}\sum x_n t_n$.
+
+**Phần B (Logistic Regression & IRLS):** Xét $1$ mẫu dữ liệu có đặc trưng $x = ${xSample}$, nhãn $y = ${yLabel}$, điểm số logit hiện tại $z = ${z}$. Tính xác suất dự đoán $\hat{y} = \sigma(z)$, gradient $\Delta w = (\hat{y} - y)x$ và trọng số đường chéo $R_{nn} = \hat{y}(1 - \hat{y})$ trong ma trận Hessian $H = X^\top R X$.`;
+
+  const solution = String.raw`**Phần A: Ridge Regression**
+$$w_{\text{ridge}} = \frac{${x1}\cdot${t1} + ${x2}\cdot${t2}}{${lam} + ${x1}^2 + ${x2}^2} = \frac{${sumXT}}{${lam + sumX2}} \approx ${wRidge}$$
+
+**Phần B: Logistic Regression & IRLS**
+- $\hat{y} = \frac{1}{1 + e^{-(${z})}} \approx ${yHat}$
+- $\Delta w = (\hat{y} - y)x = (${yHat} - ${yLabel}) \times ${xSample} \approx ${gradW}$
+- $R_{nn} = \hat{y}(1 - \hat{y}) = ${yHat}(1 - ${yHat}) \approx ${rWeight}$`;
+
+  return {
+    typeId: 'linear_logistic_reg',
+    typeName: 'Hồi quy Ridge 1D & Bước cập nhật Logistic / IRLS',
+    moduleId: 'm13',
+    prompt,
+    fields,
+    solution,
+  };
+}
+
+function genHmmForwardViterbi(): GeneratedProblem {
+  const pi1 = pick([0.4, 0.5, 0.6, 0.7]);
+  const pi2 = roundTo(1 - pi1, 2);
+  const a11 = pick([0.6, 0.7, 0.8]);
+  const a12 = roundTo(1 - a11, 2);
+  const a21 = pick([0.2, 0.3, 0.4]);
+  const a22 = roundTo(1 - a21, 2);
+
+  const b1R = pick([0.3, 0.5, 0.6, 0.8]);
+  const b1Y = roundTo(1 - b1R, 2);
+  const b2R = pick([0.2, 0.4, 0.7]);
+  const b2Y = roundTo(1 - b2R, 2);
+
+  const o1 = pick(['R', 'Y'] as const);
+  const o2 = pick(['R', 'Y'] as const);
+  const b1o1 = o1 === 'R' ? b1R : b1Y;
+  const b2o1 = o1 === 'R' ? b2R : b2Y;
+  const b1o2 = o2 === 'R' ? b1R : b1Y;
+  const b2o2 = o2 === 'R' ? b2R : b2Y;
+
+  const alpha1_1 = roundTo(pi1 * b1o1, 4);
+  const alpha1_2 = roundTo(pi2 * b2o1, 4);
+
+  const sumTo1 = alpha1_1 * a11 + alpha1_2 * a21;
+  const sumTo2 = alpha1_1 * a12 + alpha1_2 * a22;
+  const alpha2_1 = roundTo(sumTo1 * b1o2, 4);
+  const alpha2_2 = roundTo(sumTo2 * b2o2, 4);
+  const pObs = roundTo(alpha2_1 + alpha2_2, 4);
+
+  const maxTo1 = Math.max(alpha1_1 * a11, alpha1_2 * a21);
+  const maxTo2 = Math.max(alpha1_1 * a12, alpha1_2 * a22);
+  const delta2_1 = roundTo(maxTo1 * b1o2, 4);
+  const delta2_2 = roundTo(maxTo2 * b2o2, 4);
+  const pStar = roundTo(Math.max(delta2_1, delta2_2), 4);
+
+  const fields: GeneratedField[] = [
+    {
+      id: 'alpha1_1',
+      label: 'α₁(s₁) = δ₁(s₁)',
+      expectedValue: alpha1_1,
+      tolerance: 0.002,
+      hint: 'π₁ * b₁(O₁)',
+    },
+    {
+      id: 'alpha1_2',
+      label: 'α₁(s₂) = δ₁(s₂)',
+      expectedValue: alpha1_2,
+      tolerance: 0.002,
+      hint: 'π₂ * b₂(O₁)',
+    },
+    {
+      id: 'p_obs',
+      label: 'Xác suất chuỗi P(O | λ) (Forward)',
+      expectedValue: pObs,
+      tolerance: 0.002,
+      hint: 'α₂(s₁) + α₂(s₂)',
+    },
+    {
+      id: 'p_star',
+      label: 'Xác suất đường đi tối ưu P* (Viterbi)',
+      expectedValue: pStar,
+      tolerance: 0.002,
+      hint: 'max(δ₂(s₁), δ₂(s₂))',
+    },
+  ];
+
+  const prompt = String.raw`Cho mô hình HMM 2 trạng thái $\{s_1, s_2\}$ và 2 quan sát $\{R, Y\}$:
+- Khởi đầu: $\pi = [${pi1},\; ${pi2}]$
+- Chuyển trạng thái: $A = \begin{bmatrix} ${a11} & ${a12} \\ ${a21} & ${a22} \end{bmatrix}$
+- Phát xạ (cột $R, Y$): $B = \begin{bmatrix} ${b1R} & ${b1Y} \\ ${b2R} & ${b2Y} \end{bmatrix}$
+
+Quan sát chuỗi $O = (O_1 = ${o1},\; O_2 = ${o2})$. Hãy tính $\alpha_1(s_1)$, $\alpha_1(s_2)$, xác suất chuỗi quan sát $P(O \mid \lambda)$ theo **Forward**, và xác suất đường đi tốt nhất $P^*$ theo **Viterbi**.`;
+
+  const solution = String.raw`**Bước $t = 1$ ($O_1 = ${o1}$):**
+- $\alpha_1(s_1) = \delta_1(s_1) = ${pi1} \times ${b1o1} = ${alpha1_1}$
+- $\alpha_1(s_2) = \delta_1(s_2) = ${pi2} \times ${b2o1} = ${alpha1_2}$
+
+**Bước $t = 2$ ($O_2 = ${o2}$) — Thuật toán Forward (lấy TỔNG):**
+- $\alpha_2(s_1) = (${alpha1_1}\cdot ${a11} + ${alpha1_2}\cdot ${a21}) \times ${b1o2} = ${roundTo(sumTo1, 4)} \times ${b1o2} \approx ${alpha2_1}$
+- $\alpha_2(s_2) = (${alpha1_1}\cdot ${a12} + ${alpha1_2}\cdot ${a22}) \times ${b2o2} = ${roundTo(sumTo2, 4)} \times ${b2o2} \approx ${alpha2_2}$
+- $P(O \mid \lambda) = \alpha_2(s_1) + \alpha_2(s_2) \approx ${pObs}$
+
+**Bước $t = 2$ — Thuật toán Viterbi (lấy MAX):**
+- $\delta_2(s_1) = \max(${roundTo(alpha1_1 * a11, 4)}, ${roundTo(alpha1_2 * a21, 4)}) \times ${b1o2} \approx ${delta2_1}$
+- $\delta_2(s_2) = \max(${roundTo(alpha1_1 * a12, 4)}, ${roundTo(alpha1_2 * a22, 4)}) \times ${b2o2} \approx ${delta2_2}$
+- $P^* = \max(\delta_2(s_1), \delta_2(s_2)) \approx ${pStar}$`;
+
+  return {
+    typeId: 'hmm_forward_viterbi',
+    typeName: 'Chuỗi Quan Sát HMM: Forward & Viterbi (2 Bước)',
+    moduleId: 'm08',
+    prompt,
+    fields,
+    solution,
+  };
 }

@@ -2,7 +2,7 @@ import { CourseModule } from '../../types/course';
 
 export const module12: CourseModule = {
   id: 'm12',
-  number: 12,
+  number: 13,
   part: 'deeplearning',
   title: 'Mạng Tích Chập (CNN) & Mạng Hồi Quy (RNN / LSTM)',
   englishTitle: 'Convolutional & Recurrent Neural Networks (CNN & RNN / LSTM)',

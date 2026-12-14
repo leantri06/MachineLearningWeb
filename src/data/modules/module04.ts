@@ -2,17 +2,29 @@ import { CourseModule } from '../../types/course';
 
 export const module04: CourseModule = {
   id: 'm04',
-  number: 4,
+  number: 5,
   part: 'classical',
-  title: 'Dự Đoán Tuyến Tính & Học Bayes',
-  englishTitle: 'Linear Prediction & Bayesian Learning',
+  title: 'Học Bayes & Mô Hình Phân Lớp Naive Bayes',
+  englishTitle: 'Bayesian Learning & Naïve Bayes',
   subtitle:
-    'Từ mô hình tuyến tính đến suy luận xác suất Bayes: MLE, MAP, chứng minh Ridge = Gaussian Prior, Lý thuyết Quyết định & Naive Bayes.',
-  estimatedMinutes: 85,
-  prerequisites: ['m00', 'm01'],
+    'Suy luận xác suất Bayes, MLE vs MAP, Beta–Bernoulli, Gaussian Naive Bayes cho biến liên tục, chứng minh Ridge = Gaussian Prior & Lý thuyết Quyết định Bayes.',
+  estimatedMinutes: 95,
+  prerequisites: ['m00', 'm01', 'm13'],
   pdfResources: [
     {
-      title: 'Slide Chương 3: Bayesian Learning',
+      title: 'Slide 2026: Bayesian Learning',
+      filename: 'BayesianLearning.pdf',
+      type: 'slide',
+      pageCount: 30,
+    },
+    {
+      title: 'Slide 2026: Naïve Bayes Model',
+      filename: 'NaiveBayes.pdf',
+      type: 'slide',
+      pageCount: 38,
+    },
+    {
+      title: 'Slide gốc: Chapter 3 - Bayesian Learning',
       filename: 'Chapter 3 - Bayesian Learning.pdf',
       type: 'slide',
       pageCount: 40,
@@ -131,7 +143,7 @@ $$P(h|D) = \frac{P(D|h)P(h)}{P(D)}$$
       id: 'mle-vs-map',
       title: 'MLE vs MAP & Mô Hình Liên Hợp Beta–Bernoulli',
       englishTerms: ['Maximum Likelihood (MLE)', 'Maximum A Posteriori (MAP)', 'Beta Distribution', 'Conjugate Prior'],
-      slidePages: '16–17',
+      slidePages: 'BayesianLearning.pdf p.11–26 & Chapter 3 p.16–17',
       whyItMatters:
         'Khi cỡ mẫu còn ít (ví dụ tung đồng xu 10 lần được 7 ngửa), MLE dễ bị thái quá theo biến động ngẫu nhiên của dữ liệu. MAP dùng prior để điều tiết ước lượng, và họ phân phối Beta–Bernoulli giúp việc cập nhật hậu nghiệm chỉ là phép cộng đếm cực kỳ gọn nhẹ.',
       intuition:
@@ -155,8 +167,11 @@ $$p|D \sim \text{Beta}(k + \alpha,\ N - k + \beta)$$
 
 Từ phân phối hậu nghiệm này, ba đại lượng đặc trưng cho kết quả khác nhau:
 - **$\hat{p}_{\text{MLE}}$:** $\dfrac{k}{N}$ (cực đại hóa likelihood, tương đương $\text{Beta}(1, 1)$ đều).
-- **$\hat{p}_{\text{MAP}}$ (mode của hậu nghiệm, với $\alpha,\beta > 1$):** $\dfrac{k + \alpha - 1}{N + \alpha + \beta - 2}$ (lấy đạo hàm $\log P(p|D)$ theo $p$ bằng $0$).
-- **Kỳ vọng hậu nghiệm $E[p|D]$ (Posterior Mean):** $\dfrac{k + \alpha}{N + \alpha + \beta}$.`,
+- **$\hat{p}_{\text{MAP}}$ (mode của hậu nghiệm, với $\alpha,\beta > 1$):** $\dfrac{k + \alpha - 1}{N + \alpha + \beta - 2}$ (lấy đạo hàm $\log P(p|D)$ theo $p$ bằng $0$; kiểm tra đạo hàm cấp hai $\frac{d^2 l}{dp^2} = -\frac{k}{p^2} - \frac{N-k}{(1-p)^2} < 0$ khẳng định cực đại — BayesianLearning.pdf p.17–21).
+- **Kỳ vọng hậu nghiệm $E[p|D]$ (Posterior Mean):** $\dfrac{k + \alpha}{N + \alpha + \beta}$.
+
+**Ví dụ tung đồng xu trên Slide (BayesianLearning.pdf p.18–22):**
+Với $h = 7$ Ngửa, $t = 3$ Sấp ($N = 10$) và Prior liên hợp $\text{Beta}(2, 2)$: hậu nghiệm là $\text{Beta}(9, 5) \implies \hat{p}_{\text{MLE}} = 0.70$, $\hat{p}_{\text{MAP}} = \frac{9-1}{9+5-2} = \frac{8}{12} \approx 0.67$, còn $E[p|D] = \frac{9}{14} \approx 0.643$. Prior đóng vai trò như regularization (Non-informative/Uniform $\to$ MLE; Conjugate prior $\to$ hậu nghiệm cùng họ; Informative prior $\to$ mã hóa tri thức miền).`,
       formulas: [
         {
           label: 'Tiêu chuẩn MAP & MLE',
@@ -229,7 +244,7 @@ Khi $\tau^2$ rất lớn, $\lambda = \frac{\sigma^2}{\tau^2} \to 0$, thành ph�
       id: 'bayes-decision-optimal',
       title: 'Lý Thuyết Quyết Định Bayes & Bộ Phân Loại Tối Ưu Bayes',
       englishTerms: ['Bayesian Decision Theory', 'Expected Utility', 'Bayes Optimal Classifier'],
-      slidePages: '29–31',
+      slidePages: 'BayesianLearning.pdf p.6–7 & Chapter 3 p.29–31',
       whyItMatters: String.raw`Biết xác suất thôi chưa đủ: một hệ thống thông minh phải chọn được hành động mang lại lợi ích cao nhất (hoặc rủi ro thấp nhất). Hơn nữa, trong phân loại, việc chỉ tin vào một giả thuyết duy nhất $h_{\text{MAP}}$ có thể thua kém việc lấy ý kiến tập thể của toàn bộ các giả thuyết.`,
       intuition: String.raw`Hai bài học cốt lõi: (1) Nếu mang ô lúc trời nắng chỉ phiền nhẹ (-2 điểm), nhưng quên ô lúc trời mưa bị ướt sũng (-10 điểm), thì ngay cả khi xác suất mưa chỉ khoảng 50% bạn vẫn nên mang ô vì kỳ vọng lợi ích cao hơn. (2) Nếu chuyên gia giỏi nhất $h_1$ (độ tin cậy 40%) nói "Nên mua", còn hai chuyên gia $h_2, h_3$ (mỗi người 30%) cùng nói "Không mua", thì xác suất tập thể ủng hộ "Không mua" là $30\% + 30\% = 60\%$ — đánh bại 40% của $h_1$!`,
       mathContent: String.raw`**1. Lý thuyết Quyết định Bayes (Expected Utility):**
@@ -324,6 +339,64 @@ Trong lập trình thực tế, ta tối đa hóa $\log P(c) + \sum_{i=1}^n \log
       commonPitfalls: [
         'Quên nhân thêm prior P(c) khi tính tử số cho mỗi lớp.',
         'Không tách mẫu số chuẩn hóa P(a_1, ..., a_n) = tổng các joint của tất cả các lớp khi đề yêu cầu tính chính xác xác suất hậu nghiệm P(c|x) thay vì chỉ chọn nhãn.',
+      ],
+    },
+    {
+      id: 'gaussian-naive-bayes',
+      title: 'Naive Bayes Dưới Góc Nhìn Đồ Thị, Chẩn Đoán Tuần Tự & Gaussian Naive Bayes',
+      englishTerms: [
+        'Naive Bayes DAG',
+        'Gaussian Naive Bayes',
+        'Sample Mean & Unbiased Variance',
+        'Sequential Evidence Update',
+      ],
+      slidePages: 'NaiveBayes.pdf p.3–38 & BayesianLearning.pdf p.27–30',
+      whyItMatters: String.raw`Slide mới **NaiveBayes.pdf** mở rộng mô hình Naive Bayes từ biến rời rạc (đếm tần suất trên Play Tennis) sang **biến liên tục bằng phân phối chuẩn (Gaussian Naive Bayes)** và minh họa cách thêm bằng chứng mới (như chụp X-quang) có thể đảo ngược kết luận chẩn đoán y khoa.`,
+      intuition: String.raw`Khi thuộc tính là giá trị đo liên tục như chiều cao, cân nặng hay nồng độ đường huyết, ta không thể lập bảng đếm từng con số lẻ! Gaussian Naive Bayes giải quyết bằng cách với mỗi lớp $c_k$, ta vẽ một đường cong hình chuông $\mathcal{N}(\mu_{c_k, d}, \sigma_{c_k, d}^2)$ đại diện cho phân bố đặc trưng $X_d$ trong lớp đó rồi đánh giá mật độ xác suất tại điểm cần kiểm tra.`,
+      mathContent: String.raw`### 1. Biểu diễn Đồ thị & Logarit Cơ số 2 (NaiveBayes.pdf p.3–11)
+
+Naive Bayes là trường hợp đặc biệt hình sao của Mạng Bayes với giả định $X_i \perp X_{-i} \mid C$:
+$$P(C, X_1, \dots, X_D) = P(C)\prod_{i=1}^D P(X_i \mid C), \qquad \hat{c} = \arg\max_C \left[\log_2 P(C) + \sum_{i=1}^D \log_2 P(X_i \mid C)\right]$$
+
+### 2. Chẩn đoán Y khoa Tuần tự (NaiveBayes.pdf p.12–16)
+
+Với tiên nghiệm Ung thư phổi rất thấp $P(K=+) = 0.001, P(K=-) = 0.999$:
+- **Lần 1 (chỉ có triệu chứng $\mathbf{x} = [B=+, P=+, C=-]$):**
+  - $P(K=+ \mid \mathbf{x}) \propto 0.001 \times 0.8 \times 0.95 \times 0.3 = 0.000228$
+  - $P(K=- \mid \mathbf{x}) \propto 0.999 \times 0.3 \times 0.2 \times 0.6 = 0.035964 \implies$ **Kết luận: Không ung thư.**
+- **Lần 2 (bổ sung xét nghiệm X-Quang dương tính $X=+$ với $P(X=+|+)=0.999, P(X=+|-)=0.002$):**
+  - $P(K=+ \mid \mathbf{x}) \propto 0.000228 \times 0.999 \approx 0.000228$
+  - $P(K=- \mid \mathbf{x}) \propto 0.035964 \times 0.002 \approx 0.000072 \implies$ **Đảo ngược thành Có Ung thư!**
+
+### 3. Gaussian Naive Bayes cho Đặc trưng Liên tục (NaiveBayes.pdf p.22–24)
+
+Phân hoạch dữ liệu theo từng lớp $c_k$ ($N_k$ mẫu). Với mỗi đặc trưng liên tục $X_d$, giả sử $X_d \mid (C = c_k) \sim \mathcal{N}(\mu_{c_k, d}, \sigma_{c_k, d}^2)$:
+$$p(x; \mu_{c_k, d}, \sigma_{c_k, d}^2) = \frac{1}{\sqrt{2\pi \sigma_{c_k, d}^2}} \exp\left(-\frac{(x - \mu_{c_k, d})^2}{2\sigma_{c_k, d}^2}\right)$$
+
+Trong slide HCMUT, trung bình và **phương sai mẫu không chệch (chia $N_k - 1$)** được ước lượng trực tiếp cho từng cặp $(c_k, d)$:
+$$\mu_{c_k, d} = \frac{1}{N_k}\sum_{i=1}^{N_k} x_d^{(i)}, \qquad \sigma_{c_k, d}^2 = \frac{1}{N_k - 1}\sum_{i=1}^{N_k} \left(x_d^{(i)} - \mu_{c_k, d}\right)^2$$
+
+*(Lưu ý thực tế với dữ liệu rời rạc PlayTennis p.25–38: bảng No có Outlook=Overcast bằng $0/5 = 0.0$, nếu không làm mượt Laplace thì mọi mẫu Overcast đều bị nhân với $0$ ở lớp No!)*`,
+      formulas: [
+        {
+          label: 'Mật độ Gaussian Naive Bayes',
+          latex: String.raw`p(x; \mu_{c_k, d}, \sigma_{c_k, d}^2) = \frac{1}{\sqrt{2\pi\sigma_{c_k, d}^2}}\exp\!\left(-\frac{(x - \mu_{c_k, d})^2}{2\sigma_{c_k, d}^2}\right)`,
+          meaning: String.raw`Đánh giá likelihood cho biến liên tục $X_d$ theo phân phối chuẩn riêng của lớp $c_k$.`,
+        },
+        {
+          label: 'Ước lượng Tham số Gaussian NB (Slide p.24)',
+          latex: String.raw`\mu_{c_k, d} = \frac{1}{N_k}\sum_{i=1}^{N_k} x_d^{(i)}, \qquad \sigma_{c_k, d}^2 = \frac{1}{N_k - 1}\sum_{i=1}^{N_k} (x_d^{(i)} - \mu_{c_k, d})^2`,
+          meaning: String.raw`Dùng phương sai mẫu không chệch chia cho $N_k - 1$.`,
+        },
+      ],
+      keyTakeaways: [
+        String.raw`Mỗi bằng chứng mới có độ đặc hiệu rất cao (như X-Ray) có thể đảo ngược hoàn toàn kết luận hậu nghiệm trước đó.`,
+        String.raw`Gaussian Naive Bayes ước lượng cặp $(\mu_{c_k, d}, \sigma_{c_k, d}^2)$ độc lập cho từng lớp $c_k$ và từng chiều $d$, dùng mẫu số $N_k - 1$ theo quy ước slide HCMUT.`,
+        String.raw`Bảng tần suất PlayTennis minh họa trực tiếp bẫy xác suất $0$ (Overcast | No = 0/5) và sự cần thiết của làm mượt.`,
+      ],
+      commonPitfalls: [
+        String.raw`Quên lấy căn $\sqrt{2\pi\sigma^2}$ ở mẫu số (nhầm $\sigma^2$ với $\sigma$) khi thay số vào công thức mật độ Gauss.`,
+        String.raw`Chia cho $N_k$ thay vì $N_k - 1$ khi làm bài tính tay theo đúng công thức phương sai mẫu trên slide NaiveBayes.pdf p.24.`,
       ],
     },
   ],
@@ -585,6 +658,54 @@ Suy ra $\hat{w}_{\text{MAP}}$ chính là nghiệm của Ridge Regression với h
           stepByStepSolution: String.raw`Khi $\tau^2$ rất lớn ($\tau^2 \to \infty$), ta có:
 $$\lambda = \frac{\sigma^2}{\tau^2} \to 0$$
 Lúc này, thành phần phạt $\lambda\|w\|^2$ tiến về $0$, prior phẳng dần (không còn ràng buộc trọng số về gần $0$), và ước lượng $\hat{w}_{\text{MAP}}$ tiến dần về nghiệm **MLE** (tức hồi quy bình phương tối thiểu thông thường OLS).`,
+        },
+      ],
+    },
+    {
+      id: 'm04-hw6',
+      title: 'Câu 6 (Bổ sung theo NaiveBayes.pdf): Tính Tay Gaussian Naive Bayes',
+      isSupplemental: true,
+      statement: String.raw`Cho bài toán phân loại nhị phân $C \in \{0, 1\}$ với 1 thuộc tính liên tục $X$ gồm $N = 6$ mẫu huấn luyện ($N_0 = 3, N_1 = 3 \implies P(C=0) = P(C=1) = 0.5$):
+- Lớp $C = 0$: $X \in \{1, 2, 3\}$
+- Lớp $C = 1$: $X \in \{4, 6, 8\}$
+
+Áp dụng mô hình **Gaussian Naive Bayes** theo công thức trên slide **NaiveBayes.pdf** trang 23–24 để phân loại điểm mới $x = 4$.`,
+      subQuestions: [
+        {
+          id: 'm04-hw6-a',
+          label: 'a) Tính phương sai mẫu σ₁² của lớp C = 1',
+          prompt: String.raw`Tính trung bình mẫu $\mu_1$ và phương sai mẫu không chệch $\sigma_1^2 = \frac{1}{N_1 - 1}\sum_{i=1}^{3}(x^{(i)} - \mu_1)^2$ của lớp $C = 1$. Nhập giá trị $\sigma_1^2$.`,
+          checkType: 'number',
+          expectedValue: 4,
+          tolerance: 0.01,
+          formulaHint: String.raw`$\mu_1 = \frac{4+6+8}{3} = 6$, sau đó chia tổng bình phương độ lệch cho $N_1 - 1 = 2$.`,
+          stepByStepSolution: String.raw`- Trung bình mẫu lớp $C = 1$: $\mu_1 = \frac{4 + 6 + 8}{3} = 6$.
+- Phương sai mẫu không chệch (chia $N_1 - 1 = 2$):
+$$\sigma_1^2 = \frac{(4 - 6)^2 + (6 - 6)^2 + (8 - 6)^2}{3 - 1} = \frac{4 + 0 + 4}{2} = 4$$
+(Tương tự cho lớp $C = 0$: $\mu_0 = 2$, $\sigma_0^2 = \frac{(1-2)^2 + 0 + (3-2)^2}{2} = 1$.)`,
+        },
+        {
+          id: 'm04-hw6-b',
+          label: 'b) Tính mật độ khả năng p(x = 4 | C = 1)',
+          prompt: String.raw`Tính giá trị hàm mật độ Gauss $p(x = 4 \mid C = 1) = \frac{1}{\sqrt{2\pi\sigma_1^2}}\exp\left(-\frac{(4 - \mu_1)^2}{2\sigma_1^2}\right)$ (làm tròn 4 chữ số thập phân).`,
+          checkType: 'number',
+          expectedValue: 0.121,
+          tolerance: 0.005,
+          formulaHint: String.raw`Thay $\mu_1 = 6, \sigma_1^2 = 4 \implies \frac{1}{2\sqrt{2\pi}} e^{-0.5}$.`,
+          stepByStepSolution: String.raw`Thay $\mu_1 = 6$ và $\sigma_1^2 = 4$ tại $x = 4$:
+$$p(x=4 \mid C=1) = \frac{1}{\sqrt{2\pi \cdot 4}} \exp\left(-\frac{(4 - 6)^2}{2 \cdot 4}\right) = \frac{1}{2\sqrt{2\pi}} e^{-0.5} \approx 0.19947 \times 0.60653 \approx 0.1210$$`,
+        },
+        {
+          id: 'm04-hw6-c',
+          label: 'c) Tính xác suất hậu nghiệm P(C = 1 | x = 4)',
+          prompt: String.raw`Biết $p(x = 4 \mid C = 0) = \frac{1}{\sqrt{2\pi}}e^{-2} \approx 0.0540$, hãy tính xác suất hậu nghiệm chuẩn hóa $P(C = 1 \mid x = 4)$ (làm tròn 4 chữ số thập phân).`,
+          checkType: 'number',
+          expectedValue: 0.6914,
+          tolerance: 0.005,
+          formulaHint: String.raw`Do $P(C=0) = P(C=1) = 0.5$, nên $P(C=1 \mid x=4) = \frac{p(x=4|C=1)}{p(x=4|C=1) + p(x=4|C=0)}$.`,
+          stepByStepSolution: String.raw`Áp dụng định lý Bayes với $P(C=0) = P(C=1) = 0.5$:
+$$P(C=1 \mid x=4) = \frac{0.5 \times 0.1210}{0.5 \times 0.1210 + 0.5 \times 0.0540} = \frac{0.1210}{0.1210 + 0.0540} \approx \frac{0.1210}{0.1750} \approx 0.6914$$
+Vì $0.6914 > 0.5$, Gaussian Naive Bayes xếp điểm $x = 4$ vào lớp **$C = 1$**.`,
         },
       ],
     },

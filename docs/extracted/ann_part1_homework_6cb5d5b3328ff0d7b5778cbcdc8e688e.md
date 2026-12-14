@@ -39,10 +39,10 @@ c) Cho λ = 0.1, so sánh mức độpenalty của hai phương pháp khi w = [0
 --- PAGE 2 ---
 Câu 4: Phân tích lan truyền thuận trong MLP
 Xét MLP 2 lớp với các tham số:
-0.5 −0.2   0.1 
+0.5 −0.2   0.1 
 W(1) =  , b(1) =
 0.3  0.1  −0.1
-W(2) = 0.4 −0.3, b(2) = 0.2
+W(2) = 0.4 −0.3, b(2) = 0.2
 Đầu vào: x = [1.0, 0.5]T, sửdụng hàm kích hoạt ReLU
 a) Tính đầu ra của lớp ẩn đầu tiên
 b) Tính đầu ra cuối cùng của mạng

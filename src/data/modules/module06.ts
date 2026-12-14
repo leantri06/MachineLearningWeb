@@ -2,7 +2,7 @@ import { CourseModule } from '../../types/course';
 
 export const module06: CourseModule = {
   id: 'm06',
-  number: 6,
+  number: 7,
   part: 'classical',
   title: 'Giảm Chiều Dữ Liệu & Chọn Đặc Trưng (PCA, LDA, t-SNE)',
   englishTitle: 'Dimensionality Reduction & Feature Selection',

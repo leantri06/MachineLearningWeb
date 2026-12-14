@@ -84,7 +84,7 @@ export const cheatSheet: CheatSheetGroup[] = [
         note: String.raw`Khoảng $36.8\%$ mẫu không nằm trong tập Bootstrap dùng để kiểm định OOB.`,
       },
       {
-        name: 'Giảm phương sai hội đồng',
+        name: 'Giảm phương sai hội đồng (Bagging)',
         latex: String.raw`E_{\text{COM}} = \frac{1}{M}E_{\text{AV}} \quad (\text{khi sai số không tương quan})`,
         note: String.raw`Random Forest chọn ngẫu nhiên $m \approx \sqrt{d}$ đặc trưng tại mỗi nút để giảm tương quan.`,
       },
@@ -101,8 +101,34 @@ export const cheatSheet: CheatSheetGroup[] = [
     ],
   },
   {
+    moduleId: 'm13',
+    title: 'Module 4: Hồi Quy Tuyến Tính & Hồi Quy Logistic',
+    items: [
+      {
+        name: 'Hồi quy Tuyến tính MLE (w_ML & β_ML)',
+        latex: String.raw`\mathbf{w}_{\text{ML}} = (X^\top X)^{-1} X^\top \mathbf{t}, \qquad \frac{1}{\beta_{\text{ML}}} = \frac{1}{N}\sum_{n=1}^N (t_n - \mathbf{w}_{\text{ML}}^\top \mathbf{x}_n)^2 = \text{MSE}`,
+        note: String.raw`Với hàm cơ sở $\Phi \in \mathbb{R}^{N \times M}$ và $K$ mục tiêu $T \in \mathbb{R}^{N \times K}$: $W = (\Phi^\top\Phi)^{-1}\Phi^\top T$.`,
+      },
+      {
+        name: 'Ridge (ℓ₂) vs LASSO (ℓ₁)',
+        latex: String.raw`\mathbf{w}_{\text{ridge}} = (\lambda I + X^\top X)^{-1} X^\top \mathbf{t}, \qquad L_{\text{LASSO}} = \frac{1}{2}\sum(t_n - \mathbf{w}^\top \mathbf{x}_n)^2 + \frac{\lambda}{2}\sum |w_m|`,
+        note: String.raw`Ridge có nghiệm đóng; LASSO không có nghiệm đóng nhưng ép nhiều trọng số $= 0$.`,
+      },
+      {
+        name: 'Logistic Regression & BCE Gradient',
+        latex: String.raw`\hat{y} = \sigma(\mathbf{w}^\top\mathbf{x}) = \frac{1}{1+e^{-\mathbf{w}^\top\mathbf{x}}}, \qquad \Delta\mathbf{w} = X^\top(\hat{\mathbf{y}} - \mathbf{y})`,
+        note: String.raw`Biên quyết định ứng ngưỡng $\lambda$: $\mathbf{w}^\top \mathbf{x} = \ln\frac{\lambda}{1-\lambda}$.`,
+      },
+      {
+        name: 'Newton–Raphson / IRLS',
+        latex: String.raw`H(\mathbf{w}) = X^\top R X \;\big(R_{nn} = \hat{y}_n(1 - \hat{y}_n)\big), \qquad \mathbf{w}_{\text{new}} = \mathbf{w} - H^{-1}\Delta\mathbf{w}`,
+        note: String.raw`Hội tụ bậc hai nhanh hơn hẳn Gradient Descent trên dữ liệu kích thước vừa.`,
+      },
+    ],
+  },
+  {
     moduleId: 'm04',
-    title: 'Module 4: Dự Đoán Tuyến Tính & Học Bayes',
+    title: 'Module 5: Học Bayes & Naive Bayes',
     items: [
       {
         name: 'Normal Equation (OLS & Ridge)',
@@ -115,9 +141,9 @@ export const cheatSheet: CheatSheetGroup[] = [
         note: String.raw`Hậu nghiệm liên hợp là $\text{Beta}(k+\alpha, N-k+\beta)$.`,
       },
       {
-        name: 'Naive Bayes & Laplace Smoothing',
-        latex: String.raw`\hat{y} = \arg\max_y \left[\ln P(y) + \sum_{j=1}^d \ln P(x_j|y)\right], \quad P(w|y)=\frac{c(w,y)+1}{\sum_{w'} c(w',y)+|V|}`,
-        note: String.raw`Giả định các đặc trưng độc lập có điều kiện theo nhãn $y$.`,
+        name: 'Naive Bayes & Gaussian Naive Bayes',
+        latex: String.raw`\hat{y} = \arg\max_y \left[\ln P(y) + \sum_{j=1}^d \ln P(x_j|y)\right], \quad \sigma_{c_k,d}^2 = \frac{1}{N_k-1}\sum_{i=1}^{N_k}(x_d^{(i)}-\mu_{c_k,d})^2`,
+        note: String.raw`Rời rạc làm mượt Laplace $\frac{c(w,y)+1}{\sum c(w',y)+|V|}$; liên tục dùng mật độ Gauss $\mathcal{N}(\mu_{c_k,d}, \sigma_{c_k,d}^2)$.`,
       },
       {
         name: 'Kỳ vọng Lợi ích (Expected Utility)',
@@ -128,7 +154,7 @@ export const cheatSheet: CheatSheetGroup[] = [
   },
   {
     moduleId: 'm05',
-    title: 'Module 5: Giải Thuật Di Truyền (GA)',
+    title: 'Module 6: Giải Thuật Di Truyền (GA)',
     items: [
       {
         name: 'Chọn lọc tỷ lệ thích nghi (Roulette)',
@@ -149,7 +175,7 @@ export const cheatSheet: CheatSheetGroup[] = [
   },
   {
     moduleId: 'm06',
-    title: 'Module 6: Giảm Chiều Dữ Liệu (PCA, LDA, t-SNE)',
+    title: 'Module 7: Giảm Chiều Dữ Liệu (PCA, LDA, t-SNE)',
     items: [
       {
         name: 'PCA — Phép chiếu & Tái tạo',
@@ -170,7 +196,7 @@ export const cheatSheet: CheatSheetGroup[] = [
   },
   {
     moduleId: 'm07',
-    title: 'Module 7: Máy Vector Hỗ Trợ (SVM)',
+    title: 'Module 8: Máy Vector Hỗ Trợ (SVM)',
     items: [
       {
         name: 'Khoảng cách & Bề rộng lề',
@@ -191,17 +217,17 @@ export const cheatSheet: CheatSheetGroup[] = [
   },
   {
     moduleId: 'm08',
-    title: 'Module 8: Mô Hình Đồ Thị (BN, MRF, HMM, CRF)',
+    title: 'Module 9: Mô Hình Đồ Thị (BN, HMM, MaxEnt, CRF)',
     items: [
       {
-        name: 'Bayesian Network & MRF',
-        latex: String.raw`\text{BN: } P(X)=\prod_i P(X_i \mid \text{Pa}(X_i)) \quad \mid \quad \text{MRF: } P(X)=\frac{1}{Z}\prod_{c}\psi_c(X_c)`,
-        note: String.raw`BN là đồ thị có hướng (DAG); MRF là đồ thị vô hướng với thế năng clique $\psi_c$.`,
+        name: 'Bayesian Network & Variable Elimination',
+        latex: String.raw`P(X)=\prod_i P(X_i \mid \text{Pa}(X_i)), \qquad \sum_X (\phi_1 \cdot \phi_2) = \phi_1 \cdot \sum_X \phi_2 \; (X \notin \text{scope}[\phi_1])`,
+        note: String.raw`Factor Reduction $\phi[C=c_1]$ kết hợp Summing-out giúp suy luận nhanh $P(Y \mid E=e)$.`,
       },
       {
-        name: 'HMM — Evaluation & Decoding',
-        latex: String.raw`\alpha_t(j) = \left[\sum_i \alpha_{t-1}(i)a_{ij}\right]b_j(x_t), \quad v_t(j)=\max_i\left[v_{t-1}(i)a_{ij}\right]b_j(x_t)`,
-        note: String.raw`Forward ($\sum$) tính $P(\mathbf{x})$; Viterbi ($\max$) tìm chuỗi trạng thái tối ưu $\mathbf{y}^*$.`,
+        name: 'HMM — Forward, Viterbi & Backward (Baum–Welch)',
+        latex: String.raw`\beta_t(i) = \sum_{k=1}^N a_{ik}b_k(O_{t+1})\beta_{t+1}(k), \quad \gamma_t(i) = \frac{\alpha_t(i)\beta_t(i)}{P(O\mid\lambda)}, \quad \hat{a}_{ij} = \frac{\sum_{t=1}^{T-1}\xi_t(i,j)}{\sum_{t=1}^{T-1}\gamma_t(i)}`,
+        note: String.raw`Forward ($\sum$) tính $P(O|\lambda)$; Viterbi ($\max$) tìm $\mathbf{y}^*$; Backward ($\beta_T=1$) dùng cho EM.`,
       },
       {
         name: 'Linear-Chain CRF',
@@ -212,12 +238,12 @@ export const cheatSheet: CheatSheetGroup[] = [
   },
   {
     moduleId: 'm09',
-    title: 'Module 9: Mạng Nơ-ron Sâu & Backpropagation',
+    title: 'Module 10: Mạng Nơ-ron Sâu & Backpropagation',
     items: [
       {
-        name: 'Hàm kích hoạt & Đạo hàm',
-        latex: String.raw`\sigma'(z)=\sigma(1-\sigma),\quad \tanh'(z)=1-\tanh^2(z),\quad \text{ReLU}(z)=\max(0,z)`,
-        note: String.raw`LeakyReLU($\alpha=0.01$) khắc phục Dying ReLU khi $z < 0$.`,
+        name: 'Hàm kích hoạt & SiLU (Swish)',
+        latex: String.raw`\sigma'(z)=\sigma(1-\sigma),\quad \text{ReLU}(z)=\max(0,z),\quad \operatorname{SiLU}(z)=z\sigma(z)`,
+        note: String.raw`LeakyReLU($\alpha=0.01$) tránh Dying ReLU; SiLU trơn mượt cho ConvNets/Transformers.`,
       },
       {
         name: 'Softmax & Cross-Entropy',
@@ -233,7 +259,7 @@ export const cheatSheet: CheatSheetGroup[] = [
   },
   {
     moduleId: 'm10',
-    title: 'Module 10: Chính Quy Hóa & Chuẩn Hóa (Dropout, BatchNorm)',
+    title: 'Module 11: Chính Quy Hóa & Chuẩn Hóa (Dropout, BatchNorm, Label Smoothing)',
     items: [
       {
         name: 'Phạt L1 (Lasso) & L2 (Weight Decay)',
@@ -246,15 +272,15 @@ export const cheatSheet: CheatSheetGroup[] = [
         note: String.raw`Giữ nguyên kỳ vọng kích hoạt giữa pha Train và Test ($p$ là xác suất giữ).`,
       },
       {
-        name: 'BatchNorm & LayerNorm',
-        latex: String.raw`\hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}}, \qquad y = \gamma\hat{x} + \beta`,
-        note: String.raw`BatchNorm chuẩn hóa theo trục batch (hợp CNN); LayerNorm theo trục đặc trưng mỗi mẫu (hợp RNN/Transformer).`,
+        name: 'BatchNorm, LayerNorm & Label Smoothing',
+        latex: String.raw`\hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}},\; y = \gamma\hat{x} + \beta \quad \mid \quad y_{y_i}^{\text{smooth}} = 1-\epsilon,\; y_{k\neq y_i}^{\text{smooth}} = \frac{\epsilon}{K-1}`,
+        note: String.raw`BatchNorm chuẩn hóa theo batch (hợp CNN); LayerNorm theo đặc trưng (hợp Transformer); Label Smoothing chống quá tự tin.`,
       },
     ],
   },
   {
     moduleId: 'm11',
-    title: 'Module 11: Tối Ưu Hóa Huấn Luyện (Adam, Huber, Focal, Init)',
+    title: 'Module 12: Tối Ưu Hóa Huấn Luyện (AdamW, Huber, Focal, Init)',
     items: [
       {
         name: 'Momentum (EMA)',
@@ -262,9 +288,9 @@ export const cheatSheet: CheatSheetGroup[] = [
         note: String.raw`Hệ số phổ biến $\beta = 0.9$ giúp tăng tốc và giảm dao động.`,
       },
       {
-        name: 'Adam Optimizer',
-        latex: String.raw`m_t = \beta_1 m_{t-1}+(1-\beta_1)g_t,\; v_t = \beta_2 v_{t-1}+(1-\beta_2)g_t^2,\; \hat{m}_t=\frac{m_t}{1-\beta_1^t},\; \hat{v}_t=\frac{v_t}{1-\beta_2^t}`,
-        note: String.raw`Cập nhật: $\theta_t = \theta_{t-1} - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}$. Mặc định $\beta_1=0.9, \beta_2=0.999$.`,
+        name: 'Adam & AdamW (Decoupled Weight Decay)',
+        latex: String.raw`\hat{m}_t=\frac{m_t}{1-\beta_1^t},\; \hat{v}_t=\frac{v_t}{1-\beta_2^t}, \qquad \theta_t^{\text{AdamW}} = (1-\eta\lambda)\theta_{t-1} - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}`,
+        note: String.raw`AdamW tách weight decay khỏi $\sqrt{\hat{v}_t}$; SAM tìm flat minima; Adafactor/Lion tiết kiệm VRAM.`,
       },
       {
         name: 'Huber Loss & Focal Loss',
@@ -280,7 +306,7 @@ export const cheatSheet: CheatSheetGroup[] = [
   },
   {
     moduleId: 'm12',
-    title: 'Module 12: Mạng Tích Chập & Hồi Quy (CNN & RNN/LSTM)',
+    title: 'Module 13: Mạng Tích Chập & Hồi Quy (CNN & RNN/LSTM)',
     items: [
       {
         name: 'Kích thước đầu ra Conv2D / Pooling',

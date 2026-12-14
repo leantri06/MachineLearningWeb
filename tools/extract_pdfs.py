@@ -19,6 +19,10 @@ def safe_slug(filename: str) -> str:
     return slug
 
 
+def clean_control_chars(s: str) -> str:
+    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", s)
+
+
 def extract_page_ordered(page: pymupdf.Page) -> str:
     """Extract text preserving row-major visual order for matrices and tables."""
     data = page.get_text("dict")
@@ -91,13 +95,13 @@ def main():
             if toc:
                 f.write("## Table of Contents\n")
                 for level, title, page_num in toc:
-                    f.write(f"{'  ' * (level - 1)}- {title} (p.{page_num})\n")
+                    f.write(f"{'  ' * (level - 1)}- {clean_control_chars(title)} (p.{page_num})\n")
                 f.write("\n")
 
             for i, page in enumerate(doc):
                 f.write(f"--- PAGE {i + 1} ---\n")
-                ordered = extract_page_ordered(page)
-                raw = page.get_text("text").strip()
+                ordered = clean_control_chars(extract_page_ordered(page))
+                raw = clean_control_chars(page.get_text("text").strip())
                 # Use ordered text (preserving matrix rows cleanly); if empty, fallback
                 f.write(ordered if ordered else raw)
                 f.write("\n\n")

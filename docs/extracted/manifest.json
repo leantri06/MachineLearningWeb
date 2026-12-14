@@ -16,12 +16,216 @@
     "toc": []
   },
   {
+    "filename": "BayesNetIntroduction.pdf",
+    "slug": "bayesnetintroduction",
+    "mdFile": "bayesnetintroduction.md",
+    "pages": 37,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "What is a Bayesian Network?",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Why use Bayesian Networks?",
+        "page": 17
+      },
+      {
+        "level": 1,
+        "title": "Common Types of Inference in Bayesian Networks",
+        "page": 21
+      },
+      {
+        "level": 1,
+        "title": "Factors",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "filename": "BayesianLearning.pdf",
+    "slug": "bayesianlearning",
+    "mdFile": "bayesianlearning.md",
+    "pages": 30,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Introduction",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Bayes Rule",
+        "page": 8
+      },
+      {
+        "level": 1,
+        "title": "Parameter Estimation",
+        "page": 11
+      },
+      {
+        "level": 1,
+        "title": "Parameter Estimation: Example",
+        "page": 16
+      },
+      {
+        "level": 1,
+        "title": "Priors in Bayesian Learning",
+        "page": 23
+      },
+      {
+        "level": 1,
+        "title": "Naive Bayes - Short Intro",
+        "page": 27
+      }
+    ]
+  },
+  {
     "filename": "BayesianLearning_HW_4fc87e4b7c045c945b8a0f2ad22012f4.pdf",
     "slug": "bayesianlearning_hw_4fc87e4b7c045c945b8a0f2ad22012f4",
     "mdFile": "bayesianlearning_hw_4fc87e4b7c045c945b8a0f2ad22012f4.md",
     "pages": 2,
     "type": "homework",
     "toc": []
+  },
+  {
+    "filename": "C3-LinearRegression.pdf",
+    "slug": "c3_linearregression",
+    "mdFile": "c3_linearregression.md",
+    "pages": 43,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Problem Definition",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Solving the Problem",
+        "page": 10
+      },
+      {
+        "level": 1,
+        "title": "Handling Non-linear Relationships",
+        "page": 23
+      },
+      {
+        "level": 1,
+        "title": "Model Evaluation",
+        "page": 28
+      },
+      {
+        "level": 1,
+        "title": "Mitigating Overfitting",
+        "page": 32
+      },
+      {
+        "level": 1,
+        "title": "Multi-target Prediction",
+        "page": 42
+      }
+    ]
+  },
+  {
+    "filename": "C3-LogisticRegression.pdf",
+    "slug": "c3_logisticregression",
+    "mdFile": "c3_logisticregression.md",
+    "pages": 24,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Problem Definition",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Model Construction",
+        "page": 7
+      },
+      {
+        "level": 1,
+        "title": "Parameter Estimation",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "filename": "C3-MLP.pdf",
+    "slug": "c3_mlp",
+    "mdFile": "c3_mlp.md",
+    "pages": 24,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Linear Regression and Logistic Regression: Recap",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "MLP: Computational Architecture View",
+        "page": 9
+      },
+      {
+        "level": 1,
+        "title": "MLP: Mathematical Model",
+        "page": 12
+      },
+      {
+        "level": 1,
+        "title": "MLP: Layers",
+        "page": 15
+      },
+      {
+        "level": 1,
+        "title": "MLP: Summary",
+        "page": 24
+      }
+    ]
+  },
+  {
+    "filename": "C3-TrainingANN.pdf",
+    "slug": "c3_trainingann",
+    "mdFile": "c3_trainingann.md",
+    "pages": 64,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Problem Setup",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Training Process",
+        "page": 13
+      },
+      {
+        "level": 1,
+        "title": "Optimization: Common Variants",
+        "page": 21
+      },
+      {
+        "level": 1,
+        "title": "Training Techniques",
+        "page": 53
+      },
+      {
+        "level": 1,
+        "title": "Practical Considerations",
+        "page": 59
+      },
+      {
+        "level": 1,
+        "title": "Summary",
+        "page": 63
+      }
+    ]
   },
   {
     "filename": "Ch03-Deep Learning Network (1).pdf",
@@ -382,6 +586,59 @@
     "toc": []
   },
   {
+    "filename": "GA.pdf",
+    "slug": "ga",
+    "mdFile": "ga.md",
+    "pages": 19,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Definitions of Genetic Algorithms",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Generation Creation",
+        "page": 6
+      },
+      {
+        "level": 1,
+        "title": "Fitness Function",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "filename": "HMM.pdf",
+    "slug": "hmm",
+    "mdFile": "hmm.md",
+    "pages": 32,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Introduction",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Computing the Observation Sequence Probability",
+        "page": 8
+      },
+      {
+        "level": 1,
+        "title": "Determining the State Sequence",
+        "page": 19
+      },
+      {
+        "level": 1,
+        "title": "Learning Model Parameters",
+        "page": 26
+      }
+    ]
+  },
+  {
     "filename": "HW.pdf",
     "slug": "hw",
     "mdFile": "hw.md",
@@ -406,12 +663,65 @@
     "toc": []
   },
   {
+    "filename": "NaiveBayes.pdf",
+    "slug": "naivebayes",
+    "mdFile": "naivebayes.md",
+    "pages": 38,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "What is the Naïve Bayes Model?",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Parameter Estimation of the Bayes Model",
+        "page": 17
+      }
+    ]
+  },
+  {
     "filename": "PCA_LDA_HW.pdf",
     "slug": "pca_lda_hw",
     "mdFile": "pca_lda_hw.md",
     "pages": 2,
     "type": "homework",
     "toc": []
+  },
+  {
+    "filename": "SVM.pdf",
+    "slug": "svm",
+    "mdFile": "svm.md",
+    "pages": 39,
+    "type": "slide",
+    "toc": [
+      {
+        "level": 1,
+        "title": "Review of analytical geometry",
+        "page": 3
+      },
+      {
+        "level": 1,
+        "title": "Maximum margin classifiers",
+        "page": 5
+      },
+      {
+        "level": 1,
+        "title": "Optimization using Lagrange multipliers",
+        "page": 14
+      },
+      {
+        "level": 1,
+        "title": "Kernel trick for non-linearly separable data",
+        "page": 29
+      },
+      {
+        "level": 1,
+        "title": "Soft-margin SVMs",
+        "page": 36
+      }
+    ]
   },
   {
     "filename": "SVM_HW.pdf",

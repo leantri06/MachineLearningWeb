@@ -8,7 +8,7 @@ Bài tập: Principal Component Analysis & Linear Discriminant
 Analysis
 Câu 1: Eigenvectors và Eigenvalues (Kiến thức toán liên quan - PCA)
 Cho ma trận hiệp phương sai S được tính từdữliệu:
-5 2
+5 2
 S =
 2 2
 a) Tìm các eigenvalues (λ) của ma trận S.
@@ -24,7 +24,7 @@ X = −0.5 0.5
 1  1
 2  1
 Ma trận hiệp phương sai của X là:
-2.1 1.5
+2.1 1.5
 S =
 1.5 1.3
 Eigenvector chính (principal eigenvector) của S đã được tính là u = (0.81, 0.59)T.
@@ -59,7 +59,7 @@ hóa đểdễso sánh).
 Câu 5: LDA cho nhiều lớp (Trường hợp có C lớp - LDA)
 Xét bài toán với 3 lớp trong không gian 2 chiều. Các vector trung bình của từng lớp và trung bình chung
 được tính như sau:
-1  4  2  2.5
+1  4  2  2.5
 m1 =  , m2 =  , m3 =  , m =
 1  3  5  3
 Giảsửsốđiểm dữliệu trong mỗi lớp là N1 = 10, N2 = 15, N3 = 5.

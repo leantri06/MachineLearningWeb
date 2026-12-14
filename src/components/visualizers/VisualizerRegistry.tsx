@@ -13,12 +13,14 @@ import { Module09Visualizer } from './Module09Visualizer';
 import { Module10Visualizer } from './Module10Visualizer';
 import { Module11Visualizer } from './Module11Visualizer';
 import { Module12Visualizer } from './Module12Visualizer';
+import { Module13Visualizer } from './Module13Visualizer';
 
 const registry: Record<ModuleId, React.FC> = {
   m00: Module00Visualizer,
   m01: Module01Visualizer,
   m02: Module02Visualizer,
   m03: Module03Visualizer,
+  m13: Module13Visualizer,
   m04: Module04Visualizer,
   m05: Module05Visualizer,
   m06: Module06Visualizer,

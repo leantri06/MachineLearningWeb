@@ -110,9 +110,9 @@ Lecturer: Duc Dung Nguyen, PhD. Contact: nddung@hcmut.edu.vn  Machine Learning  
 
 --- PAGE 14 ---
 Phases of Machine Learning
-F?KS;S;Q  FO@AS;Q  4==VcS;Q
-F?KS;S;Q  FO@AS;Q  DOKV
-7KAK  7KAK  7KAK
+F?KS;S;Q  FO@AS;Q  4==VcS;Q
+F?KS;S;Q  FO@AS;Q  DOKV
+7KAK  7KAK  7KAK
 Lecturer: Duc Dung Nguyen, PhD. Contact: nddung@hcmut.edu.vn  Machine Learning  10 / 23
 
 --- PAGE 15 ---

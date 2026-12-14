@@ -8,6 +8,7 @@ import { PracticeGeneratorPage } from './pages/PracticeGeneratorPage';
 import { QuizExamPage } from './pages/QuizExamPage';
 import { FlashcardsPage } from './pages/FlashcardsPage';
 import { CheatSheetPage } from './pages/CheatSheetPage';
+import { FinalExamPage } from './pages/FinalExamPage';
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/module/:moduleId" element={<ModulePage />} />
+            <Route path="/final-exam" element={<FinalExamPage />} />
             <Route path="/generator" element={<PracticeGeneratorPage />} />
             <Route path="/quiz" element={<QuizExamPage />} />
             <Route path="/flashcards" element={<FlashcardsPage />} />

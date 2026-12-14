@@ -2,7 +2,7 @@ import { CourseModule } from '../../types/course';
 
 export const module05: CourseModule = {
   id: 'm05',
-  number: 5,
+  number: 6,
   part: 'classical',
   title: 'Giải Thuật Di Truyền (Genetic Algorithms)',
   englishTitle: 'Genetic Algorithms',
@@ -12,7 +12,13 @@ export const module05: CourseModule = {
   prerequisites: ['m01', 'm02'],
   pdfResources: [
     {
-      title: 'Slide Chương 4: Genetic Algorithms',
+      title: 'Slide 2026: Genetic Algorithms (GA)',
+      filename: 'GA.pdf',
+      type: 'slide',
+      pageCount: 19,
+    },
+    {
+      title: 'Slide gốc: Chapter 4 - Genetic Algorithms',
       filename: 'Chapter 4 - Genetic Algorithms.pdf',
       type: 'slide',
       pageCount: 22,
@@ -29,7 +35,7 @@ export const module05: CourseModule = {
       id: 'ga-motivation-loop',
       title: 'Động Lực Tiến Hóa & Vòng Lặp GA Chuẩn (p, r, m)',
       englishTerms: ['Evolutionary Computation', 'Prototypical GA', 'Population', 'Crossover Rate', 'Mutation Rate'],
-      slidePages: '3–12',
+      slidePages: 'GA.pdf p.3–9 & Chapter 4 p.3–12',
       whyItMatters:
         'Khi không gian giả thuyết gồm nhiều bộ phận tương tác chằng chịt khiến ta khó mô hình hóa tác động riêng lẻ của từng phần (và không thể đi tuần tự từ tổng quát đến cụ thể hay đơn giản đến phức tạp), Giải thuật Di truyền (GA) cung cấp một cơ chế tìm kiếm song song lấy cảm hứng từ tiến hóa sinh học.',
       intuition: String.raw`Thay vì một nhà thám hiểm dò dẫm từng bước trên địa hình đồi núi gồ ghề (như leo đồi dễ mắc kẹt ở đỉnh cục bộ), GA thả cả một đội gồm $p$ nhà thám hiểm xuống khắp bản đồ. Sau mỗi thế hệ, những người tìm được vị trí cao nhất có cơ hội truyền lại "bản đồ con đường" cao hơn, rồi trao đổi từng đoạn ghi chép với nhau (lai ghép) và thỉnh thoảng thử đổi ngẫu nhiên một chi tiết (đột biến) để khám phá vùng đất mới.`,
@@ -72,7 +78,7 @@ export const module05: CourseModule = {
       id: 'bitstring-rule-encoding',
       title: 'Biểu Diễn Giả Thuyết & Mã Hóa Luật Thành Chuỗi Bit',
       englishTerms: ['Bit-String Representation', 'Rule Encoding', 'Disjunctive Value Bits', 'Rule Set'],
-      slidePages: '13–15',
+      slidePages: 'GA.pdf p.10–12 & Chapter 4 p.13–15',
       whyItMatters: String.raw`Để các toán tử lai ghép và đột biến thao tác thống nhất trên chuỗi nhị phân, ta phải chuyển các luật phân loại logic (IF ... THEN ...) thành chuỗi bit có cấu trúc cố định. Hiểu cách mã hóa $k$-bit cho thuộc tính $k$ giá trị là chìa khóa giải quyết trọn vẹn bài tập giải mã luật và lai ghép độ dài thay đổi.`,
       intuition:
         'Thay vì gán mã nhị phân thu gọn (như 00, 01, 10) dễ làm hỏng ngữ nghĩa khi đảo bit, GA dành riêng **1 công tắc (bit) cho mỗi giá trị có thể** của thuộc tính: bật bit 1 nghĩa là chấp nhận giá trị đó, tắt 0 nghĩa là loại bỏ. Nếu mọi công tắc của một thuộc tính đều bật (11 hay 111), nghĩa là thuộc tính nào cũng được — tương đương bỏ qua điều kiện trên thuộc tính đó (don’t care)!',
@@ -115,13 +121,14 @@ $$L_{\text{rule}} = 3 + 2 + 2 + 1 = 8\text{ bit}$$`,
       commonPitfalls: [
         'Nhầm lẫn dùng log₂(k) bit thay vì k bit: nếu dùng 2 bit mã hóa 3 giá trị theo nhị phân thông thường thì không thể biểu diễn phép OR như "v₁ hoặc v₃" (101) hay "don’t care" (111).',
         'Quên cộng bit cho lớp mục tiêu C khi tính tổng độ dài bit của một luật.',
+        'Thứ tự bit phụ thuộc vào thứ tự liệt kê giá trị của từng bài: ví dụ trong GA.pdf p.11 quy ước Wind = {Weak, Strong} nên Strong = 01, còn Chapter 4 p.14 quy ước {Strong, Weak} nên Strong = 10. Luôn kiểm tra kỹ thứ tự giá trị được khai báo!',
       ],
     },
     {
       id: 'selection-crowding',
       title: 'Toán Tử Chọn Lọc, Bánh Xe Roulette & Vấn Đề Crowding',
       englishTerms: ['Fitness-Proportionate Selection', 'Roulette Wheel', 'Crowding', 'Tournament Selection', 'Rank Selection'],
-      slidePages: '10, 21',
+      slidePages: 'GA.pdf p.7, 18 & Chapter 4 p.10, 21',
       whyItMatters:
         'Chọn lọc quyết định ai được quyền truyền gen sang thế hệ sau. Nếu áp lực chọn lọc quá yếu, thuật toán lang thang vô định; nếu áp lực quá mạnh, một cá thể trội nhất sẽ nhanh chóng lấn át toàn quần thể (crowding) làm mất đa dạng di truyền.',
       intuition: String.raw`Hãy tưởng tượng một chiếc bánh xe Roulette được chia thành $p$ miếng bánh: giả thuyết có độ thích nghi cao được chia miếng bánh rộng hơn nên kim quay dễ rơi vào hơn. Khi ta bình phương độ thích nghi $(\text{Fitness}(h))^2$, miếng bánh của người dẫn đầu phình to ra đáng kể so với phần còn lại — đẩy nhanh hội tụ nhưng cũng tăng nguy cơ "độc quyền" quần thể.`,
@@ -173,7 +180,7 @@ Việc bình phương $\text{Fitness}_{\text{new}}(h) = (\text{Fitness}(h))^2$ l
       id: 'crossover-operators',
       title: 'Các Toán Tử Lai Ghép (Crossover Operators)',
       englishTerms: ['Single-Point Crossover', 'Two-Point Crossover', 'Uniform Crossover', 'Crossover Mask', 'Variable-Length Crossover'],
-      slidePages: '11, 16–20',
+      slidePages: 'GA.pdf p.13–17 & Chapter 4 p.11, 16–20',
       whyItMatters: String.raw`Nếu chọn lọc chỉ sao chép cá thể cũ, không bao giờ xuất hiện lời giải mới vượt trội. Lai ghép là động cơ sáng tạo chính của GA: ghép phần tốt của cha $h_1$ với phần tốt của mẹ $h_2$ để tạo ra con thừa hưởng ưu điểm của cả hai.`,
       intuition: String.raw`Hãy coi chuỗi bit như dãy mã gen gồm nhiều tính trạng: lai ghép 1 điểm giống như cắt đôi hai băng ghi âm tại cùng một mốc thời gian rồi tráo nửa sau cho nhau; lai ghép 2 điểm cắt ở hai mốc và tráo đoạn ở giữa; còn lai ghép đồng nhất tung đồng xu (theo mặt nạ $M$) ở từng vị trí bit để quyết định con đầu lấy gen của cha hay mẹ.`,
       mathContent: String.raw`Cho hai chuỗi cha mẹ độ dài $L$: $h_1 = (a_1, \dots, a_L)$ và $h_2 = (b_1, \dots, b_L)$.
@@ -219,7 +226,7 @@ Khi giả thuyết mã hóa một **tập gồm nhiều luật** (mỗi cá th�
       id: 'mutation-inductive-bias',
       title: 'Đột Biến & Thiên Kiến Quy Nạp (Inductive Bias) của GA',
       englishTerms: ['Mutation', 'Inductive Bias', 'Schema', 'Exploration vs Exploitation'],
-      slidePages: '12, 21–22',
+      slidePages: 'GA.pdf p.9, 19 & Chapter 4 p.12, 21–22',
       whyItMatters:
         'Nếu một vị trí bit trong toàn bộ quần thể đều đã mang giá trị 0, không phép lai ghép nào có thể tự tạo ra giá trị 1 tại vị trí đó! Đột biến là cơ chế bảo hiểm duy nhất khôi phục vật liệu di truyền bị mất, đồng thời hiểu rõ Inductive Bias của GA giúp ta biết GA thực sự thiên vị những giả thuyết nào.',
       intuition: String.raw`Lai ghép giống như xáo trộn những lá bài đã có sẵn trên tay; đột biến giống như lật ngẫu nhiên một lá bài mới. Khi tỷ lệ đột biến $m$ nhỏ (như 5%), GA giữ được cấu trúc tốt đã tiến hóa nhưng vẫn đủ sức thoát khỏi các điểm cực trị cục bộ.`,

@@ -11,7 +11,8 @@ export type ModuleId =
   | 'm09'
   | 'm10'
   | 'm11'
-  | 'm12';
+  | 'm12'
+  | 'm13';
 
 export type CoursePart = 'foundation' | 'classical' | 'deeplearning';
 
